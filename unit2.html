@@ -6,7 +6,7 @@
   <title>الوحدة 2: الموارد التعليمية | AICourse</title>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* نفس التصميم الموحد */
+    /* نفس الأنماط (CSS) المستخدمة في الوحدة 1 */
     :root{--navy:#07182a;--blue:#155e9e;--teal:#0b8b8b;--gold:#c98f2b;--ink:#14263a;--muted:#64748b;--bg:#f5f8fc;--line:#dde6ef;--card:#fff;--success:#14805e;--danger:#c0453e}
     *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
     a{text-decoration:none;color:inherit}
@@ -32,10 +32,18 @@
     .section p,.section li{color:var(--ink);font-size:0.95rem}
     .callout{background:#fffaf0;border-right:4px solid var(--gold);padding:15px;border-radius:8px;margin:15px 0;color:#7a5b1c}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
     .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .box h4{margin:0 0 5px;color:var(--navy);font-size:0.95rem}
+    .box p{margin:0;font-size:0.85rem;color:var(--muted)}
+    .map-container{background:var(--bg);padding:20px;border-radius:16px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .map-node{background:var(--card);border:1px solid var(--line);padding:10px 15px;border-radius:10px;text-align:center;font-size:0.85rem;width:100%;max-width:500px}
+    .map-root{background:var(--navy);color:#fff;font-weight:bold;border:none}
+    .map-arrow{color:var(--teal);font-size:1.2rem}
+    .map-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%}
     .table-wrap{overflow-x:auto;margin:15px 0}
     table{width:100%;border-collapse:collapse;font-size:0.9rem}
-    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
     th{background:var(--bg);color:var(--navy)}
     .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
     .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
@@ -56,7 +64,7 @@
     .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
     .result-box{display:none;text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:20px}
     .result-score{font-size:2rem;font-weight:700;color:var(--blue)}
-    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2{grid-template-columns:1fr}}
+    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2,.grid-3,.map-row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -77,63 +85,131 @@
   </header>
 
   <section class="hero">
-    <h1>الوحدة الثانية: الموارد التعليمية</h1>
-    <p>تصميم الموارد التعليمية باستخدام الذكاء الاصطناعي.</p>
+    <h1>الوحدة الثانية: تصميم الموارد التعليمية</h1>
+    <p>رحلة تعليمية لفهم كيفية توظيف أدوات الذكاء الاصطناعي في البحث عن المحتوى، وإنتاج الموارد والأنشطة، وتطوير التقييمات، مع الالتزام بالمعايير التربوية والأخلاقية.</p>
   </section>
 
   <div class="container">
     <aside class="sidebar">
       <h3>محتويات الوحدة</h3>
-      <a href="#obj">أهداف التعلم</a>
-      <a href="#concepts">المفاهيم الأساسية</a>
-      <a href="#workflow">مراحل الدمج</a>
-      <a href="#tools">الأدوات</a>
-      <a href="#ethics">الأخلاقيات</a>
-      <a href="#quiz" style="color:var(--teal);font-weight:bold">الاختبار</a>
+      <a href="#obj">01 · أهداف التعلم</a>
+      <a href="#concepts">02 · المفاهيم الأساسية</a>
+      <a href="#map">03 · خريطة المفاهيم</a>
+      <a href="#workflow">04 · مراحل الدمج</a>
+      <a href="#tools">05 · دليل الأدوات</a>
+      <a href="#domains">06 · مجالات التطبيق</a>
+      <a href="#ethics">07 · الأخلاقيات والتحديات</a>
+      <a href="#quiz" style="color:var(--teal);font-weight:bold">08 · الاختبار</a>
     </aside>
 
     <main class="content">
       <section id="obj" class="section">
-        <h2>أهداف التعلم</h2>
+        <h2>ماذا ستتعلم؟</h2>
         <div class="grid-2">
-          <div class="box"><h3>البحث والإنتاج</h3><p>استخدام الأدوات الذكية لجمع الموارد وإنشاء النصوص والصور.</p></div>
-          <div class="box"><h3>التقييم والتخصيص</h3><p>إعداد اختبارات تكيفية وتقديم تغذية راجعة وتحليل النتائج.</p></div>
+          <div class="box"><h4>البحث عن المحتوى</h4><p>استخدام الأدوات الذكية لجمع الموارد وفرزها وتحليلها واختيار ما يلائم الهدف التعليمي.</p></div>
+          <div class="box"><h4>إنتاج الموارد</h4><p>إنشاء النصوص والصور والرسوم والفيديوهات والمواد متعددة الوسائط وتكييفها للمتعلمين.</p></div>
+          <div class="box"><h4>تطوير الأنشطة</h4><p>تصميم تمارين وألعاب ومحاكاة وسيناريوهات تعليمية تشجع المشاركة والتفكير.</p></div>
+          <div class="box"><h4>تطوير التقييم</h4><p>إعداد اختبارات وتقييمات تكيفية وتقديم تغذية راجعة وتحليل نتائج التعلم.</p></div>
+          <div class="box"><h4>اختيار الأدوات</h4><p>المواءمة بين وظيفة الأداة واحتياجات المادة والطلاب والموارد المتاحة.</p></div>
+          <div class="box"><h4>الاستخدام المسؤول</h4><p>التحقق من المخرجات ومراعاة الخصوصية والشفافية والتحيز والملكية الفكرية.</p></div>
+        </div>
+      </section>
+
+      <section id="concepts" class="section">
+        <h2>ملخص المفاهيم الأساسية</h2>
+        <div class="grid-2">
+          <div class="box"><h4>الموارد التعليمية</h4><p>تشمل الكتب الدراسية، والموارد الرقمية، والفيديو، والبودكاست، والمحاكاة، وقواعد البيانات، والأنشطة التفاعلية. ومع الذكاء الاصطناعي أصبحت أكثر ديناميكية وقابلية للتكيف.</p></div>
+          <div class="box"><h4>الهندسة التعليمية</h4><p>توظيف التقنيات في تصميم خبرات تعلم ذات أهداف واضحة، تراعي احتياجات المتعلمين وتسلسل المحتوى وأساليب التقويم.</p></div>
+          <div class="box"><h4>التعلم المخصص</h4><p>تكييف المحتوى والأنشطة والمسارات وفق مستوى المتعلم واحتياجاته وصعوباته وأنماط تعلمه.</p></div>
+          <div class="box"><h4>هندسة الأوامر Prompt Engineering</h4><p>صياغة تعليمات دقيقة وواضحة تتضمن السياق والمهمة والجمهور المستهدف وشكل المخرج المطلوب.</p></div>
+          <div class="box"><h4>التعلم الآلي Machine Learning</h4><p>تقنيات تتعلم الأنماط من البيانات وتدعم التحليل والتنبؤ والتصنيف والتخصيص.</p></div>
+          <div class="box"><h4>معالجة اللغة الطبيعية NLP</h4><p>تقنيات تمكّن الحاسوب من التعامل مع اللغة البشرية، مثل الترجمة وتصنيف النصوص وفهمها وتوليدها.</p></div>
+        </div>
+        <div class="callout"><b>قاعدة تربوية:</b> يجب أن تخدم الأداة هدف التعلم، لا أن يصبح استخدام الأداة هدفاً في حد ذاته.</div>
+      </section>
+
+      <section id="map" class="section">
+        <h2>خريطة المفاهيم</h2>
+        <div class="map-container">
+          <div class="map-node map-root">تصميم الموارد التعليمية باستخدام الذكاء الاصطناعي</div>
+          <div class="map-arrow">↓</div>
+          <div class="map-row">
+            <div class="map-node"><b>1. البحث عن المحتوى</b><br>بحث • جمع • فرز • تحليل • تحقق</div>
+            <div class="map-node"><b>2. إنتاج الموارد</b><br>نصوص • صور • فيديو • إنفوجرافيك</div>
+            <div class="map-node"><b>3. أنشطة التعلم</b><br>تمارين • ألعاب • محاكاة • أدوار</div>
+          </div>
+          <div class="map-row">
+            <div class="map-node"><b>4. التقييم</b><br>اختبارات • تصحيح • تغذية راجعة</div>
+            <div class="map-node"><b>5. التحليل والتخصيص</b><br>بيانات • أنماط • تجميع • مسارات</div>
+            <div class="map-node"><b>6. الأخلاقيات</b><br>خصوصية • تحيز • شفافية • حقوق</div>
+          </div>
+          <div class="map-arrow">↓</div>
+          <div class="map-node map-root">مورد تعليمي ملائم للأهداف، قابل للتكيف، واضح، موثوق، وخاضع للمراجعة البشرية</div>
         </div>
       </section>
 
       <section id="workflow" class="section">
-        <h2>مراحل دمج الموارد</h2>
-        <ol>
-          <li><strong>تحليل الاحتياجات:</strong> تحديد الكفاءات والمستويات.</li>
-          <li><strong>اختيار الموارد:</strong> انتقاء الأدوات المتوافقة مع الأهداف.</li>
-          <li><strong>تخطيط التعلم:</strong> تحديد متى وكيف تستخدم الموارد.</li>
-          <li><strong>التنفيذ:</strong> دمج الموارد الرقمية والتقليدية.</li>
-          <li><strong>التقويم:</strong> قياس أثر الموارد وجمع الآراء.</li>
-        </ol>
+        <h2>مراحل دمج الموارد التعليمية</h2>
+        <div class="grid-2">
+          <div class="box"><h4>المرحلة 01: تحليل الاحتياجات</h4><p>تحديد الكفاءات والمهارات والمستويات والصعوبات وأنماط التعلم.</p></div>
+          <div class="box"><h4>المرحلة 02: اختيار الموارد</h4><p>انتقاء الأدوات والمحتويات المتوافقة مع أهداف المقرر.</p></div>
+          <div class="box"><h4>المرحلة 03: تخطيط التعلم</h4><p>تحديد متى وكيف تستخدم الموارد في المحاضرات والأنشطة والتقويم.</p></div>
+          <div class="box"><h4>المرحلة 04: التنفيذ</h4><p>دمج الموارد الرقمية والتقليدية لتعزيز التعلم النشط والمشاركة.</p></div>
+          <div class="box"><h4>المرحلة 05: التقويم</h4><p>جمع الآراء وقياس التفاعل واكتساب الكفاءات والمهارات.</p></div>
+        </div>
       </section>
 
       <section id="tools" class="section">
-        <h2>أدوات تعليمية</h2>
+        <h2>دليل الأدوات التعليمية</h2>
         <div class="table-wrap">
           <table>
-            <tr><th>الأداة</th><th>الاستخدام</th></tr>
-            <tr><td>ChatGPT</td><td>توليد النصوص والشروحات والسيناريوهات.</td></tr>
-            <tr><td>DALL·E</td><td>توليد الصور من الأوصاف النصية.</td></tr>
-            <tr><td>Synthesia</td><td>إنشاء فيديوهات بشخصيات افتراضية.</td></tr>
-            <tr><td>QuizGecko</td><td>إنشاء أسئلة واختبارات.</td></tr>
-            <tr><td>Nearpod</td><td>تقديم دروس وأنشطة تفاعلية.</td></tr>
+            <tr><th>الأداة</th><th>الاستخدام التعليمي</th><th>المجال</th></tr>
+            <tr><td>ChatGPT</td><td>توليد النصوص والشروحات والسيناريوهات والأسئلة</td><td>محتوى ومساعدة تعليمية</td></tr>
+            <tr><td>Gemini</td><td>المساعدة في إنتاج المحتوى والتلخيص</td><td>محتوى وبحث</td></tr>
+            <tr><td>Perplexity</td><td>البحث والوصول إلى المعلومات</td><td>بحث واستكشاف</td></tr>
+            <tr><td>Jasper</td><td>كتابة النصوص والمقالات وتلخيصها</td><td>كتابة</td></tr>
+            <tr><td>DALL·E</td><td>توليد الصور من الأوصاف النصية</td><td>صور ورسوم</td></tr>
+            <tr><td>Synthesia / HeyGen</td><td>إنشاء فيديوهات بشخصيات افتراضية</td><td>فيديو تعليمي</td></tr>
+            <tr><td>Canva AI</td><td>تصميم الرسوم والموارد البصرية</td><td>تصميم بصري</td></tr>
+            <tr><td>Magic School AI</td><td>مساندة المعلمين في إعداد الموارد والأنشطة</td><td>تدريس</td></tr>
+            <tr><td>QuizGecko / Kahoot AI</td><td>إنشاء أسئلة واختبارات وأنشطة تفاعلية</td><td>تقييم</td></tr>
+            <tr><td>ClassPoint AI</td><td>توليد أسئلة من شرائح العرض</td><td>تقييم صفي</td></tr>
+            <tr><td>Nearpod</td><td>تقديم دروس وأنشطة تفاعلية</td><td>تعلم تفاعلي</td></tr>
+            <tr><td>DeepL / Reverso</td><td>الترجمة ودعم تعلم اللغات</td><td>لغات</td></tr>
+            <tr><td>Jupyter Notebooks</td><td>تنفيذ الشيفرات وتحليل البيانات</td><td>برمجة وبيانات</td></tr>
+            <tr><td>GitHub Copilot</td><td>المساعدة في كتابة الشيفرات البرمجية</td><td>برمجة</td></tr>
+            <tr><td>PhET</td><td>المحاكاة العلمية</td><td>علوم وSTEM</td></tr>
+            <tr><td>BioRender</td><td>إنشاء الرسوم العلمية</td><td>علوم وأحياء</td></tr>
+            <tr><td>Khan Academy / Duolingo</td><td>دعم التعلم المخصص والتكيف مع مستوى المتعلم</td><td>تعلم مخصص</td></tr>
+            <tr><td>Planboard by Chalk</td><td>تخطيط الدروس والمشروعات</td><td>تخطيط تعليمي</td></tr>
           </table>
+        </div>
+      </section>
+
+      <section id="domains" class="section">
+        <h2>مجالات التطبيق</h2>
+        <div class="grid-3">
+          <div class="box"><h4>العلوم والتكنولوجيا والهندسة والرياضيات (STEM)</h4><p>المحاكاة العلمية، المختبرات الافتراضية، البرمجة، تحليل البيانات، والرسوم العلمية.</p></div>
+          <div class="box"><h4>اللغات والتواصل</h4><p>المحادثات، تمارين الكتابة، الترجمة، التغذية الراجعة، والمحتوى الثقافي.</p></div>
+          <div class="box"><h4>العلوم الإنسانية والاجتماعية</h4><p>تحليل النصوص التاريخية، دراسات الحالة، السيناريوهات، ومحاكاة الظواهر الاجتماعية.</p></div>
         </div>
       </section>
 
       <section id="ethics" class="section">
         <h2>الأخلاقيات والتحديات</h2>
-        <p>الدقة والتحقق، التحيز والإنصاف، الخصوصية، الملكية الفكرية. المعلم يراجع ويصحح ويتخذ القرار التربوي.</p>
+        <div class="grid-2">
+          <div class="box"><h4>الدقة والتحقق</h4><p>راجع المعلومات وقارنها بالمراجع الموثوقة؛ فقد تنتج الأدوات أخطاء أو معلومات غير محدثة.</p></div>
+          <div class="box"><h4>التحيز والإنصاف</h4><p>افحص الأمثلة واللغة والتمثيل الثقافي لتجنب الصور النمطية أو إقصاء فئات من المتعلمين.</p></div>
+          <div class="box"><h4>الخصوصية</h4><p>لا تدخل بيانات شخصية أو حساسة للطلاب في أدوات غير مصرح بها، واتبع سياسة المؤسسة.</p></div>
+          <div class="box"><h4>الملكية الفكرية</h4><p>احترم حقوق المؤلف والتراخيص، وتحقق من صلاحية استخدام الصور والنصوص والمواد المولدة.</p></div>
+          <div class="box"><h4>الشفافية والإفصاح</h4><p>وضح متى وكيف استُخدم الذكاء الاصطناعي، ولا تنسب المخرجات الآلية إلى شخص دون توضيح.</p></div>
+          <div class="box"><h4>المسؤولية البشرية</h4><p>المعلم يراجع ويصحح ويتخذ القرار التربوي؛ الذكاء الاصطناعي أداة مساندة وليس بديلاً عنه.</p></div>
+        </div>
+        <div class="callout"><b>الممارسة الأفضل:</b> أنشئ بمساعدة الأداة، ثم راجع المخرجات، وصححها، واستكملها، ووثق استخدامها عند الحاجة.</div>
       </section>
 
       <section id="quiz" class="section">
         <h2>اختبار الوحدة الثانية</h2>
-        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
         <div id="quiz-app"></div>
       </section>
     </main>
