@@ -35,22 +35,18 @@
     .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
     .box h4{margin:0 0 5px;color:var(--navy);font-size:0.95rem}
     .box p{margin:0;font-size:0.85rem;color:var(--muted)}
-    /* Concept Map */
     .map-container{background:var(--bg);padding:20px;border-radius:16px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
     .map-node{background:var(--card);border:1px solid var(--line);padding:10px 15px;border-radius:10px;text-align:center;font-size:0.85rem;width:100%;max-width:500px}
     .map-root{background:var(--navy);color:#fff;font-weight:bold;border:none}
     .map-arrow{color:var(--teal);font-size:1.2rem}
     .map-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%}
-    /* Steps */
     .steps{display:grid;gap:10px}
     .step{display:flex;gap:15px;align-items:flex-start;background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
     .step-num{background:var(--teal);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:0.9rem}
-    /* Tables */
     .table-wrap{overflow-x:auto;margin:15px 0}
     table{width:100%;border-collapse:collapse;font-size:0.9rem}
     th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
     th{background:var(--bg);color:var(--navy)}
-    /* Quiz */
     .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
     .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
     .progress-fill{height:100%;background:var(--teal);width:0%;transition:.3s}
@@ -135,11 +131,12 @@
 
       <section id="map" class="section">
         <h2>خريطة مفاهيم الوحدة</h2>
+        <p>ترابط مراحل البحث والأدوات والضوابط التي تحكم استخدامها.</p>
         <div class="map-container">
           <div class="map-node map-root">الذكاء الاصطناعي في البحث الأكاديمي</div>
           <div class="map-arrow">↓</div>
           <div class="map-row">
-            <div class="map-node"><b>تخطيط البحث</b><br>اختيار الموضوع<br>توليد الأفكار</div>
+            <div class="map-node"><b>تخطيط البحث</b><br>اختيار الموضوع<br>توليد الأفكار والفرضيات</div>
             <div class="map-node"><b>استكشاف المعرفة</b><br>قواعد البيانات<br>اختيار المقالات</div>
             <div class="map-node"><b>معالجة المعرفة</b><br>القراءة النقدية<br>التحليل والتلخيص</div>
           </div>
@@ -158,13 +155,13 @@
         <h2>مراحل مسار البحث الأكاديمي</h2>
         <p>يعرض الملف سبع مراحل يساند فيها الذكاء الاصطناعي الباحث، دون أن يحل محل حكمه العلمي.</p>
         <div class="steps">
-          <div class="step"><div class="step-num">1</div><div><b>اختيار موضوع البحث:</b> استكشاف الاتجاهات الناشئة وتحليل الثغرات في الأدبيات وصقل السؤال البحثي. (Semantic Scholar, Research Rabbit)</div></div>
-          <div class="step"><div class="step-num">2</div><div><b>توليد الأفكار والفرضيات:</b> استكشاف الروابط بين المعارف وصياغة أسئلة وفرضيات أولية قابلة للفحص. (Elicit)</div></div>
-          <div class="step"><div class="step-num">3</div><div><b>الاطلاع على قواعد البيانات:</b> الوصول إلى المنشورات العلمية ذات الصلة باستخدام البحث والتوصيات الدلالية. (Semantic Scholar, PubMed Central, CORE)</div></div>
-          <div class="step"><div class="step-num">4</div><div><b>اختيار المقالات العلمية:</b> فرز الدراسات وتصنيفها واكتشاف الأعمال المرتبطة عبر الاستشهادات. (Inciteful, Connected Papers, Zotero)</div></div>
-          <div class="step"><div class="step-num">5</div><div><b>القراءة والتحليل النقدي:</b> تبسيط المفاهيم المعقدة وتلخيص الحجج وفحص متانة الدراسات. (SciSpace, Explainpaper, Scholarcy)</div></div>
-          <div class="step"><div class="step-num">6</div><div><b>الكتابة والهيكلة:</b> تنظيم الحجج وتحسين اتساق النص والالتزام بالمعايير التحريرية. (Jenni AI, QuillBot)</div></div>
-          <div class="step"><div class="step-num">7</div><div><b>التحقق والاقتباسات:</b> إدارة المراجع والتحقق من دقة الاقتباسات وتجنب الانتحال. (Zotero, Turnitin)</div></div>
+          <div class="step"><div class="step-num">1</div><div><b>اختيار موضوع البحث:</b> استكشاف الاتجاهات الناشئة وتحليل الثغرات في الأدبيات وصقل السؤال البحثي. <span style="color:var(--teal)">(Semantic Scholar, Research Rabbit)</span></div></div>
+          <div class="step"><div class="step-num">2</div><div><b>توليد الأفكار والفرضيات:</b> استكشاف الروابط بين المعارف وصياغة أسئلة وفرضيات أولية قابلة للفحص. <span style="color:var(--teal)">(Elicit)</span></div></div>
+          <div class="step"><div class="step-num">3</div><div><b>الاطلاع على قواعد البيانات:</b> الوصول إلى المنشورات العلمية ذات الصلة باستخدام البحث والتوصيات الدلالية. <span style="color:var(--teal)">(Semantic Scholar, PubMed Central, CORE)</span></div></div>
+          <div class="step"><div class="step-num">4</div><div><b>اختيار المقالات العلمية:</b> فرز الدراسات وتصنيفها واكتشاف الأعمال المرتبطة عبر الاستشهادات. <span style="color:var(--teal)">(Inciteful, Connected Papers, Zotero)</span></div></div>
+          <div class="step"><div class="step-num">5</div><div><b>القراءة والتحليل النقدي:</b> تبسيط المفاهيم المعقدة وتلخيص الحجج وفحص متانة الدراسات. <span style="color:var(--teal)">(SciSpace, Explainpaper, Scholarcy)</span></div></div>
+          <div class="step"><div class="step-num">6</div><div><b>الكتابة والهيكلة:</b> تنظيم الحجج وتحسين اتساق النص والالتزام بالمعايير التحريرية. <span style="color:var(--teal)">(Jenni AI, QuillBot)</span></div></div>
+          <div class="step"><div class="step-num">7</div><div><b>التحقق والاقتباسات:</b> إدارة المراجع والتحقق من دقة الاقتباسات وتجنب الانتحال. <span style="color:var(--teal)">(Zotero, Turnitin)</span></div></div>
         </div>
         <div class="callout">تذكّر: الأداة تساعد على تسريع الوصول والتنظيم والتحليل، لكنها لا تضمن اكتمال البحث أو صحة النتائج. قارن المصادر الأصلية ولا تعتمد على الملخص وحده.</div>
       </section>
@@ -178,16 +175,17 @@
             <tr><td>Research Rabbit</td><td>استكشاف مجموعات الأوراق العلمية وعرض الروابط بينها بصريًا.</td><td><a href="https://www.researchrabbit.ai" target="_blank">researchrabbit.ai</a></td></tr>
             <tr><td>Connected Papers</td><td>رسم خريطة بصرية للمقالات المتشابهة والمرتبطة بورقة بحثية.</td><td><a href="https://www.connectedpapers.com" target="_blank">connectedpapers.com</a></td></tr>
             <tr><td>Inciteful</td><td>اكتشاف المقالات المشابهة من خلال تحليل الاقتباسات.</td><td><a href="https://inciteful.xyz" target="_blank">inciteful.xyz</a></td></tr>
-            <tr><td>Elicit</td><td>العثور على الأدبيات ذات الصلة دلاليًا، وتلخيص المعلومات.</td><td><a href="https://elicit.com" target="_blank">elicit.com</a></td></tr>
+            <tr><td>Elicit</td><td>العثور على الأدبيات ذات الصلة دلاليًا، وتلخيص المعلومات، وطرح أسئلة على الأوراق وملفات PDF.</td><td><a href="https://elicit.com" target="_blank">elicit.com</a></td></tr>
             <tr><td>Consensus</td><td>محرك يجيب عن الأسئلة البحثية بالاستناد إلى نتائج الدراسات المنشورة.</td><td><a href="https://consensus.app" target="_blank">consensus.app</a></td></tr>
-            <tr><td>SciSpace</td><td>شرح المصطلحات والفقرات المعقدة، والتفاعل مع المقالات.</td><td><a href="https://scispace.com" target="_blank">scispace.com</a></td></tr>
+            <tr><td>SciSpace</td><td>شرح المصطلحات والفقرات المعقدة، والتفاعل مع المقالات وفهم الجداول والمعادلات.</td><td><a href="https://scispace.com" target="_blank">scispace.com</a></td></tr>
             <tr><td>Scite</td><td>تحليل سياق الاستشهادات وتحديد ما إذا كانت الدراسات تدعم أو تناقش أعمالًا أخرى.</td><td><a href="https://scite.ai" target="_blank">scite.ai</a></td></tr>
-            <tr><td>NotebookLM</td><td>مساعد لفهم وتحليل الوثائق والملاحظات والمصادر.</td><td><a href="https://notebooklm.google" target="_blank">notebooklm.google</a></td></tr>
+            <tr><td>NotebookLM</td><td>مساعد لفهم وتحليل الوثائق والملاحظات والمصادر التي يضيفها المستخدم.</td><td><a href="https://notebooklm.google" target="_blank">notebooklm.google</a></td></tr>
             <tr><td>Voyant Tools</td><td>تصور إحصائي للنصوص؛ تكرار الكلمات والحقول المعجمية والتوافقات.</td><td><a href="https://voyant-tools.org" target="_blank">voyant-tools.org</a></td></tr>
-            <tr><td>Zotero</td><td>إدارة المراجع وتنظيم المكتبة وإنشاء الاقتباسات.</td><td><a href="https://www.zotero.org" target="_blank">zotero.org</a></td></tr>
+            <tr><td>Zotero</td><td>إدارة المراجع وتنظيم المكتبة وإنشاء الاقتباسات وقوائم المراجع.</td><td><a href="https://www.zotero.org" target="_blank">zotero.org</a></td></tr>
             <tr><td>Jenni AI</td><td>مساعد للكتابة الأكاديمية واقتراحات سياقية للمسودات.</td><td><a href="https://jenni.ai" target="_blank">jenni.ai</a></td></tr>
             <tr><td>QuillBot</td><td>إعادة الصياغة والتحسين الأسلوبي.</td><td><a href="https://quillbot.com" target="_blank">quillbot.com</a></td></tr>
-            <tr><td>ChatGPT</td><td>اقتراح أفكار ومسودات أولية، وإعادة صياغة الجمل وهيكلة المقالات.</td><td><a href="https://chatgpt.com" target="_blank">chatgpt.com</a></td></tr>
+            <tr><td>ChatGPT</td><td>اقتراح أفكار ومسودات أولية، وإعادة صياغة الجمل وهيكلة المقالات والتقارير.</td><td><a href="https://chatgpt.com" target="_blank">chatgpt.com</a></td></tr>
+            <tr><td>Paperpal / LanguageTool / Scribens / Antidote</td><td>التصحيح النحوي والأسلوبي وتحسين وضوح النص الأكاديمي.</td><td>حسب الموقع الرسمي لكل أداة</td></tr>
             <tr><td>DeepL</td><td>الترجمة الآلية لدعم التواصل والنشر عبر الحواجز اللغوية.</td><td><a href="https://www.deepl.com" target="_blank">deepl.com</a></td></tr>
             <tr><td>Turnitin</td><td>فحص التشابه/الانتحال ضمن الخدمات المؤسسية.</td><td><a href="https://www.turnitin.com" target="_blank">turnitin.com</a></td></tr>
           </table>
@@ -196,11 +194,12 @@
 
       <section id="writing" class="section">
         <h2>الذكاء الاصطناعي في الكتابة الأكاديمية</h2>
+        <p>يمكن أن يدعم مراحل إعداد النص العلمي، مع بقاء التأليف والمسؤولية والتحقق على عاتق الباحث.</p>
         <div class="grid-2">
           <div class="box"><h4>التخطيط والهيكلة</h4><p>إنشاء مخطط منطقي للأقسام والعناوين وتسلسل الحجج.</p></div>
           <div class="box"><h4>التوليد وإعادة الصياغة</h4><p>اقتراح مسودات أولية أو تبسيط جمل معقدة، ثم مراجعتها علميًا ولغويًا.</p></div>
           <div class="box"><h4>التلخيص</h4><p>تكثيف التقارير والمقالات واستخراج الأفكار والحجج الرئيسة، مع الرجوع إلى الأصل.</p></div>
-          <div class="box"><h4>العروض والتواصل</h4><p>المساعدة في إعداد الشرائح والمرئيات واقتراح نقاط الحديث.</p></div>
+          <div class="box"><h4>العروض والتواصل</h4><p>المساعدة في إعداد الشرائح والمرئيات واقتراح نقاط الحديث والعرض الشفهي.</p></div>
         </div>
         <h3 style="margin-top:20px;color:var(--navy)">أفضل الممارسات</h3>
         <ul>
@@ -214,11 +213,12 @@
 
       <section id="ethics" class="section">
         <h2>الأخلاقيات والقيود</h2>
+        <p>يعرض الملف قضايا أخلاقية تتطلب الشفافية واليقظة والتحقق البشري المستمر.</p>
         <div class="grid-2">
           <div class="box"><h4>الشفافية وقابلية التكرار</h4><p>توضيح الأدوات والأساليب والبيانات المستخدمة وحدودها بما يسمح بفهم النتائج وإعادة الدراسة.</p></div>
           <div class="box"><h4>التحيز والعدالة</h4><p>فحص تمثيل البيانات وتنوعها، وتدقيق النتائج للكشف عن التحيزات التي قد تستبعد فئات أو لغات.</p></div>
-          <div class="box"><h4>الخصوصية وأمن البيانات</h4><p>حماية البيانات الحساسة، وإخفاء الهوية، والحصول على الموافقات اللازمة.</p></div>
-          <div class="box"><h4>الملكية الفكرية والانتحال</h4><p>توضيح الإسناد، واحترام حقوق النشر، وعدم تقديم مخرجات الأداة على أنها مساهمة بشرية أصلية.</p></div>
+          <div class="box"><h4>الخصوصية وأمن البيانات</h4><p>حماية البيانات الحساسة، وإخفاء الهوية، والحصول على الموافقات اللازمة، ومراجعة شروط الخدمة.</p></div>
+          <div class="box"><h4>الملكية الفكرية والانتحال</h4><p>توضيح الإسناد، واحترام حقوق النشر، وعدم تقديم مخرجات الأداة على أنها مساهمة بشرية أصلية دون مراجعة.</p></div>
           <div class="box"><h4>المهارات والتفكير النقدي</h4><p>الموازنة بين الأتمتة والحفاظ على التفكير النقدي والإبداع والاستقلال الفكري.</p></div>
           <div class="box"><h4>المسؤولية والمساءلة</h4><p>تبقى المسؤولية عن القرارات والنتائج على الأطراف البشرية المشاركة، لا على النظام وحده.</p></div>
         </div>
@@ -227,16 +227,18 @@
 
       <section id="cases" class="section">
         <h2>حالات تطبيقية للتفكير النقدي</h2>
+        <p>مواقف مستمدة من دراسات الحالة والأنشطة الواردة في الملف.</p>
         <div class="grid-2">
           <div class="box"><h4>مراجع مختلقة</h4><p>أنشأت أداة قائمة مراجع بصيغة APA، لكن بعض المراجع غير موجودة. الإجراء: البحث عن كل مرجع في قاعدة موثوقة وفحص بياناته قبل إدراجه.</p></div>
-          <div class="box"><h4>بيانات مقابلات حساسة</h4><p>يرفع باحث مقابلات مرضى إلى خدمة سحابية. الإجراء: مراجعة الموافقة والخصوصية ومكان التخزين وسياسة الاحتفاظ.</p></div>
-          <div class="box"><h4>تحيز في مراجعة الأدبيات</h4><p>تعرض أداة دراسات إنجليزية من مجلات مرتفعة التأثير أكثر من غيرها. الإجراء: تنويع قواعد البيانات واللغات ومعايير البحث.</p></div>
-          <div class="box"><h4>كتابة مقال بالذكاء الاصطناعي</h4><p>اقتُرح توليد المقدمة والمناقشة آليًا. الإجراء: مراجعة سياسة المجلة، والإفصاح عن الاستخدام، والتحقق من الدقة.</p></div>
+          <div class="box"><h4>بيانات مقابلات حساسة</h4><p>يرفع باحث مقابلات مرضى إلى خدمة سحابية. الإجراء: مراجعة الموافقة والخصوصية ومكان التخزين وسياسة الاحتفاظ، واستخدام بديل مؤسسي آمن عند الحاجة.</p></div>
+          <div class="box"><h4>تحيز في مراجعة الأدبيات</h4><p>تعرض أداة دراسات إنجليزية من مجلات مرتفعة التأثير أكثر من غيرها. الإجراء: تنويع قواعد البيانات واللغات ومعايير البحث وفحص ما تم استبعاده.</p></div>
+          <div class="box"><h4>كتابة مقال بالذكاء الاصطناعي</h4><p>اقتُرح توليد المقدمة والمناقشة آليًا. الإجراء: مراجعة سياسة المجلة، والإفصاح عن الاستخدام، والتحقق من الدقة والأصالة، وعدم إسناد التأليف للأداة.</p></div>
         </div>
       </section>
 
       <section id="quiz" class="section">
         <h2>اختبار الوحدة الأولى</h2>
+        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
         <div id="quiz-app"></div>
       </section>
     </main>
