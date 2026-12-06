@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الوحدة 1: البحث الأكاديمي | AICourse</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#07182a;--blue:#155e9e;--teal:#0b8b8b;--gold:#c98f2b;--ink:#14263a;--muted:#64748b;--bg:#f5f8fc;--line:#dde6ef;--card:#fff;--success:#14805e;--danger:#c0453e}
+    *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+    a{text-decoration:none;color:inherit}
+    /* Header & Hero */
+    .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .header-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;color:var(--navy)}
+    .brand svg{width:40px;height:40px;border-radius:12px}
+    .nav{display:flex;gap:8px}
+    .nav a{padding:8px 14px;border-radius:10px;font-size:0.9rem;font-weight:500;color:var(--ink);transition:.2s}
+    .nav a:hover,.nav a.active{background:var(--navy);color:#fff}
+    .hero{background:linear-gradient(135deg,var(--navy),#0f4d5c);color:#fff;padding:60px 24px;text-align:center}
+    .hero h1{font-size:2.2rem;margin:0 0 10px}
+    .hero p{color:#d7e6f5;max-width:700px;margin:0 auto}
+    /* Layout */
+    .container{max-width:1180px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:250px 1fr;gap:30px}
+    .sidebar{position:sticky;top:100px;align-self:start;background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
+    .sidebar h3{margin:0 0 15px;font-size:1rem;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:10px}
+    .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:0.9rem;margin-bottom:4px;transition:.2s}
+    .sidebar a:hover{background:var(--bg);color:var(--blue)}
+    /* Content */
+    .content{background:var(--card);border-radius:20px;padding:30px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
+    .section{margin-bottom:40px;scroll-margin-top:90px}
+    .section h2{color:var(--navy);font-size:1.5rem;margin:0 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .section h3{color:var(--blue);font-size:1.1rem;margin:20px 0 10px}
+    .section p,.section li{color:var(--ink);font-size:0.95rem}
+    .callout{background:#fffaf0;border-right:4px solid var(--gold);padding:15px;border-radius:8px;margin:15px 0;color:#7a5b1c}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    /* Tables */
+    .table-wrap{overflow-x:auto;margin:15px 0}
+    table{width:100%;border-collapse:collapse;font-size:0.9rem}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+    th{background:var(--bg);color:var(--navy)}
+    /* Quiz Styles */
+    .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
+    .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+    .progress-fill{height:100%;background:var(--teal);width:0%;transition:.3s}
+    .q-card{background:var(--bg);border:1px solid var(--line);padding:20px;border-radius:12px;margin-bottom:15px}
+    .q-title{font-weight:600;margin-bottom:12px;font-size:1rem}
+    .q-options{display:grid;gap:8px}
+    .q-opt{display:flex;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:.2s}
+    .q-opt:hover{border-color:var(--teal)}
+    .q-opt input{margin-top:5px;accent-color:var(--teal)}
+    .q-feedback{margin-top:10px;padding:10px;border-radius:8px;font-size:0.85rem;display:none}
+    .q-feedback.ok{display:block;background:#e6f6ef;color:var(--success)}
+    .q-feedback.no{display:block;background:#fdecea;color:var(--danger)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:8px;font-weight:600;border:none;cursor:pointer;transition:.2s;font-family:inherit}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-outline{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+    .btn:hover{opacity:0.9}
+    .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .result-box{display:none;text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:20px}
+    .result-score{font-size:2rem;font-weight:700;color:var(--blue)}
+    /* Responsive */
+    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#1a6fb5"/><path d="M14 33V15l10 12 10-12v18" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        AICourse
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="unit1.html" class="active">الوحدة 1</a>
+        <a href="unit2.html">الوحدة 2</a>
+        <a href="unit3.html">الوحدة 3</a>
+        <a href="final-exam.html">الاختبار النهائي</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>الوحدة الأولى: البحث الأكاديمي</h1>
+    <p>الذكاء الاصطناعي في البحث العلمي من الفكرة إلى النشر.</p>
+  </section>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>محتويات الوحدة</h3>
+      <a href="#obj">أهداف التعلم</a>
+      <a href="#concepts">المفاهيم الأساسية</a>
+      <a href="#stages">مراحل البحث</a>
+      <a href="#tools">الأدوات</a>
+      <a href="#ethics">الأخلاقيات</a>
+      <a href="#quiz" style="color:var(--teal);font-weight:bold">الاختبار</a>
+    </aside>
+
+    <main class="content">
+      <section id="obj" class="section">
+        <h2>أهداف التعلم</h2>
+        <div class="grid-2">
+          <div class="box"><h3>فهم التحول البحثي</h3><p>شرح كيف يعيد الذكاء الاصطناعي تشكيل مراحل البحث الأكاديمي.</p></div>
+          <div class="box"><h3>اختيار الأدوات</h3><p>التعرف إلى أدوات البحث الدلالي والقراءة والتحليل والكتابة.</p></div>
+        </div>
+      </section>
+
+      <section id="stages" class="section">
+        <h2>مراحل البحث الأكاديمي</h2>
+        <ul>
+          <li><strong>اختيار الموضوع:</strong> استكشاف الثغرات (Semantic Scholar).</li>
+          <li><strong>توليد الفرضيات:</strong> استكشاف الروابط (Elicit).</li>
+          <li><strong>الاطلاع على الأدبيات:</strong> البحث في قواعد البيانات (CORE, PubMed).</li>
+          <li><strong>اختيار المقالات:</strong> فرز الدراسات (Connected Papers).</li>
+          <li><strong>القراءة النقدية:</strong> تبسيط المفاهيم (SciSpace).</li>
+          <li><strong>الكتابة والهيكلة:</strong> تنظيم الحجج (Jenni AI).</li>
+          <li><strong>التحقق:</strong> إدارة المراجع وتجنب الانتحال (Zotero, Turnitin).</li>
+        </ul>
+        <div class="callout">تذكّر: الأداة تساعد على التسريع، لكنها لا تضمن صحة النتائج. تحقق دائماً من المصادر الأصلية.</div>
+      </section>
+
+      <section id="tools" class="section">
+        <h2>أدوات البحث العلمي</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>الأداة</th><th>الاستخدام</th></tr>
+            <tr><td>Semantic Scholar</td><td>بحث علمي دلالي وتوصية بالمقالات.</td></tr>
+            <tr><td>Research Rabbit</td><td>استكشاف الروابط بين الأوراق بصريًا.</td></tr>
+            <tr><td>Zotero</td><td>إدارة المراجع والاقتباسات.</td></tr>
+            <tr><td>SciSpace</td><td>شرح الفقرات المعقدة داخل المقالات.</td></tr>
+            <tr><td>ChatGPT / Jenni AI</td><td>المساعدة في الكتابة والهيكلة.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="ethics" class="section">
+        <h2>الأخلاقيات والقيود</h2>
+        <p>الشفافية، التحيز، الخصوصية، والملكية الفكرية. لا تعتمد مرجعاً لمجرد أن الأداة قدمته، بل افتح المصدر الأصلي وتحقق.</p>
+      </section>
+
+      <section id="quiz" class="section">
+        <h2>اختبار الوحدة الأولى</h2>
+        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
+        <div id="quiz-app"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // بيانات الاختبار
+    const quizData = [
+      ["ما الفكرة الأساسية من دمج الذكاء الاصطناعي في مسار البحث الأكاديمي؟",["إلغاء دور الباحث","دعم مراحل البحث ورفع الكفاءة مع بقاء الحكم العلمي للباحث","استبدال جميع قواعد البيانات","ضمان صحة كل النتائج"],1],
+      ["أي مرحلة تركز على اكتشاف الاتجاهات الناشئة والثغرات البحثية؟",["اختيار موضوع البحث","تنسيق المراجع","إعداد العرض","النشر النهائي"],0],
+      ["ما الاستخدام المرتبط بأداة Research Rabbit في المقرر؟",["تصحيح القواعد","رسم واستكشاف الروابط بين الأوراق العلمية","إخفاء هوية البيانات","ترجمة المقالات"],1],
+      ["أي أداة وردت للمساعدة في توليد الأفكار والفرضيات؟",["Elicit","Turnitin","DeepL","Antidote"],0],
+      ["أي من الآتي قاعدة/منصة للبحث في الأدبيات العلمية؟",["Semantic Scholar","Gamma","PowerPoint","Grammarly فقط"],0],
+      ["ما المقصود بالبحث الدلالي؟",["البحث عن تطابق حرفي فقط","البحث بحسب معنى السؤال وعلاقته بالمحتوى","البحث داخل الصور فقط","ترتيب المراجع أبجديًا"],1],
+      ["ما فائدة PubMed Central كما وردت في الملف؟",["أرشيف مجاني للأدبيات الطبية الحيوية وعلوم الحياة","منصة لإعداد العروض","أداة لاكتشاف الانتحال فقط","برنامج لإدارة المشاريع"],0],
+      ["أي أداة تساعد على اكتشاف المقالات المشابهة بتحليل الاقتباسات؟",["Inciteful","DeepL","Voyant Tools","Jenni AI"],0],
+      ["ما الوظيفة الرئيسة لـ Connected Papers؟",["إنشاء استبيانات","عرض بصري للروابط بين المنشورات","تصحيح اللغة الفرنسية","إخفاء البيانات"],1],
+      ["أي أداة ذُكرت لإدارة المراجع والاقتباسات؟",["Zotero","Consensus","SciSpace","NotebookLM"],0],
+      ["ما الهدف من مرحلة القراءة والتحليل النقدي؟",["قبول كل ما تقوله المقالة","فهم المفاهيم وتقييم الحجج والمنهجية والتحيزات","تغيير عنوان الدراسة","إنشاء مراجع تلقائيًا"],1],
+      ["أي أداة تقدم شروحات للمفاهيم والفقرات العلمية المعقدة؟",["SciSpace","Turnitin","Research Rabbit","CORE"],0],
+      ["ما الميزة التي يقدمها Explainpaper؟",["حوار تفاعلي مع ملفات PDF العلمية","إدارة حسابات الباحثين","توليد بيانات مرضى","إنشاء خرائط جغرافية"],0],
+      ["ما دور Scholarcy ضمن مرحلة القراءة؟",["مساعدة في تلخيص الأوراق العلمية","كشف الوجوه","ترجمة الصوت","إدارة كلمات المرور"],0],
+      ["ما الغرض من Scite؟",["تحليل سياق الاستشهادات","إنشاء عروض تقديمية","تصميم تجارب مخبرية","توليد صور فنية"],0],
+      ["ماذا تعني الإشارة إلى أن الاستشهاد يدعم أو يناقش ورقة؟",["تقييم سياق العلاقة بين الدراسات","تحديد لغة الورقة فقط","تحديد عدد صفحاتها","معرفة اسم المؤلف فقط"],0],
+      ["ما الذي يميز NotebookLM بحسب وصف الملف؟",["تحليل الوثائق والمصادر التي يضيفها المستخدم","إنتاج نتائج بلا مصادر","إدارة المراجع الورقية فقط","إنشاء حسابات جامعية"],0],
+      ["ما وظيفة Voyant Tools؟",["تصور إحصائي لمحتوى النص وتكرار الكلمات","توليد فرضيات طبية","فحص بيانات المرضى","إنشاء اقتباسات APA فقط"],0],
+      ["أي أداة ارتبطت بالكتابة الأكاديمية والاقتراحات السياقية؟",["Jenni AI","CORE","PubMed Central","Connected Papers"],0],
+      ["ما وظيفة QuillBot المذكورة في المقرر؟",["إعادة الصياغة والتحسين الأسلوبي","البحث في قواعد البيانات الطبية","تحليل سياق الاستشهادات","تصور تكرار الكلمات"],0],
+      ["أي مجموعة أدوات ترتبط بالتصحيح النحوي والأسلوبي؟",["Paperpal وLanguageTool وScribens وAntidote","Research Rabbit وCORE","Consensus وPubMed","Connected Papers وInciteful"],0],
+      ["ما الاستخدام الأكاديمي لـ DeepL في الملف؟",["الترجمة الآلية","إدارة الاقتباسات","تحليل الشبكات","اكتشاف الفجوات البحثية"],0],
+      ["ما الوظيفة الأساسية لـ ChatGPT في أمثلة الكتابة؟",["اقتراح مسودات وأفكار وإعادة صياغة وهيكلة النص","التحقق النهائي من صحة المراجع","ضمان خلو النص من التحيز","تسجيل موافقات المشاركين"],0],
+      ["أي عبارة تصف دور الذكاء الاصطناعي في الكتابة الأكاديمية على نحو صحيح؟",["بديل كامل عن الباحث","مساعد يعزز العمل ولا يحل محل التفكير النقدي","مؤلف مسؤول عن النتائج","ضمان تلقائي للأصالة"],1],
+      ["ما الخطوة الصحيحة عند استخدام مرجع اقترحته أداة؟",["إدراجه مباشرة","التحقق من وجوده وبياناته في المصدر الأصلي","الاكتفاء بعنوانه","تغيير سنة النشر"],1],
+      ["ما المقصود بالهلوسة في مخرجات الذكاء الاصطناعي؟",["إنتاج معلومات أو مراجع تبدو مقنعة لكنها غير صحيحة","إخفاء بيانات المستخدم","تكرار السؤال","تحسين جودة الصور"],0],
+      ["أي ممارسة تدعم الشفافية وقابلية التكرار؟",["إخفاء الأدوات المستخدمة","توثيق الأدوات والأساليب والبيانات والقيود","حذف خطوات التحليل","عدم ذكر مصادر البيانات"],1],
+      ["ما الخطر المرتبط بالتحيز الخوارزمي؟",["تفضيل أو استبعاد فئات بسبب بيانات أو تصميم غير متوازن","زيادة حجم الخط","تسريع الكتابة","تنظيم قائمة المراجع"],0],
+      ["كيف يمكن الحد من التحيز في البحث؟",["استخدام بيانات متنوعة وتدقيق النتائج","الاعتماد على مصدر واحد","تجاهل اللغات الأخرى","إخفاء معايير الاختيار"],0],
+      ["ما الإجراء الأهم قبل رفع مقابلات مرضى إلى أداة سحابية؟",["إرسالها كما هي","مراجعة الموافقة والخصوصية والأمن وشروط الخدمة","نشرها للعامة","إزالة أسماء الملفات فقط"],1],
+      ["ما المقصود بإخفاء الهوية؟",["إزالة أو حماية ما يتيح تحديد هوية الأفراد","تغيير عنوان البحث","إخفاء اسم الأداة","حذف قائمة المراجع"],0],
+      ["من يتحمل مسؤولية النتائج النهائية للبحث؟",["نموذج الذكاء الاصطناعي وحده","الباحثون والأطراف البشرية المسؤولة","محرك البحث","قارئ المقال"],1],
+      ["لماذا لا ينبغي اعتبار الذكاء الاصطناعي مؤلفًا مشاركًا تلقائيًا؟",["لأنه لا يتحمل المسؤولية والمساءلة العلمية بوصفه طرفًا بشريًا","لأنه لا ينتج نصوصًا","لأنه لا يستطيع تلخيص المقالات","لأنه لا يعمل باللغة العربية"],0],
+      ["ما الخطر عند الاعتماد المفرط على الملخصات الآلية؟",["قد تُحذف تفاصيل أو نتائج دقيقة أو سياقات مهمة","تزيد دقة كل النتائج","تضمن شمول الأدبيات","تمنع التحيز نهائيًا"],0],
+      ["ما الممارسة الأنسب عند ترجمة نص أكاديمي آليًا؟",["اعتماد الترجمة دون مراجعة","مراجعة المصطلحات والفروق النظرية للتأكد من حفظ المعنى","حذف النص الأصلي","تغيير النتائج لتناسب الترجمة"],1],
+      ["ما الهدف من الإفصاح عن استخدام الذكاء الاصطناعي؟",["تعزيز الشفافية والثقة والالتزام بسياسات النشر","زيادة عدد المراجع","ضمان قبول المقال","إلغاء مراجعة الأقران"],0],
+      ["ما الذي ينبغي فعله عند اختلاف سياسة المجلة عن طريقة استخدام الأداة؟",["تجاهل السياسة","اتباع سياسة المجلة وتعديل الممارسة وفقها","إخفاء الاستخدام","نسب النص إلى الأداة"],1],
+      ["أي مثال يمثل انتهاكًا محتملاً للنزاهة العلمية؟",["استخدام الأداة لتدقيق لغوي مع الإفصاح عند اللزوم","دمج نص مولد دون فهم أو تحقق أو إسناد مناسب","مقارنة عدة مصادر","التحقق من DOI"],1],
+      ["ما الفائدة البحثية من تحليل الاستشهادات؟",["فهم العلاقات بين الدراسات وتأثيرها وسياق الاستشهاد","تحديد لون غلاف المجلة","اختصار عنوان المقال","تغيير منهجية الدراسة"],0],
+      ["ما المقصود بالفجوة البحثية؟",["جانب لم تعالجه الأدبيات بصورة كافية ويستحق الدراسة","خطأ إملائي في الملخص","قائمة المراجع","عدد الاقتباسات"],0],
+      ["أي تسلسل يعكس المراحل الواردة في مسار البحث؟",["اختيار الموضوع، توليد الفرضيات، قواعد البيانات، اختيار المقالات، القراءة النقدية، الكتابة، التحقق","الكتابة، النشر، اختيار الموضوع، حذف البيانات","التحقق، العرض، الترجمة، الفكرة فقط","قواعد البيانات، النشر، حذف الاقتباسات"],0],
+      ["ما وظيفة CORE كما وردت في الملف؟",["مجمّع للوصول المفتوح إلى المقالات العلمية","أداة لتوليد صور","محرر لغوي","برنامج لتصميم الشرائح"],0],
+      ["ما المبدأ الأفضل عند اختيار أداة بحث؟",["اختيار الأشهر دائمًا","مطابقة خصائص الأداة للمهمة والتحقق من القيود وشروط الوصول","استخدام أداة واحدة لكل المهام","اختيار الأداة ذات الواجهة الأجمل"],1],
+      ["ما المخاطر في استخدام بيانات مولدة اصطناعيًا؟",["قد لا تمثل الواقع وقد تدخل أخطاء أو تحيزًا","أنها لا تحتاج إلى تقييم","أنها تضمن إعادة إنتاج النتائج","أنها تلغي الحاجة إلى بيانات أصلية"],0],
+      ["ما المقصود بالصندوق الأسود في أنظمة الذكاء الاصطناعي؟",["صعوبة فهم آليات اتخاذ القرار وتفسير المخرجات","مجلد تخزين الملفات","قاعدة بيانات مفتوحة","أداة لتشفير المراجع"],0],
+      ["كيف يتعامل الباحث مع توصية آلية بفرضية جديدة؟",["ينشرها فورًا","يفحصها نظريًا ومنهجيًا ويختبر قابليتها للتحقق","يعتبرها حقيقة","ينسبها إلى النظام دون مراجعة"],1],
+      ["ما التحدي المرتبط بالوصول العادل إلى أدوات الذكاء الاصطناعي؟",["اختلاف فرص الوصول بين المؤسسات والبلدان","زيادة حجم المقالات","اختلاف تنسيق العناوين","سرعة الطباعة"],0],
+      ["ما الموقف الأفضل من مخرجات كشف الانتحال الآلي؟",["اعتبارها حكمًا نهائيًا","فحص النتائج والسياق والأخطاء المحتملة مع مراجعة بشرية","معاقبة كل من يظهر اسمه","إلغاء التوثيق"],1],
+      ["ما الذي يجب أن يفعله الباحث عند إعداد مراجعة أدبيات بأداة آلية؟",["تنويع قواعد البيانات واللغات والتحقق من معايير الاستبعاد","قبول النتائج الأولى فقط","إهمال الدراسات المحلية","الاعتماد على الملخصات فقط"],0],
+      ["ما فائدة استخدام الذكاء الاصطناعي في إعداد عرض شفهي؟",["المساعدة في إنشاء الشرائح واقتراح نقاط الحديث","تحديد صحة الفرضية تلقائيًا","تأليف الدراسة","إلغاء الحاجة إلى فهم الموضوع"],0],
+      ["أي عبارة تلخص الموقف المسؤول من الذكاء الاصطناعي في البحث؟",["استخدام غير محدود دون إفصاح","دمج واعٍ وشفاف مع تحقق بشري ونقد مستمر","الامتناع عن كل الأدوات","تفويض المسؤولية للنظام"],1]
+    ];
+
+    // محرك الاختبار
+    document.addEventListener("DOMContentLoaded", () => {
+      const app = document.getElementById("quiz-app");
+      const letters = ['أ','ب','ج','د'];
+      let html = `<div class="quiz-header"><span>إجمالي الأسئلة: ${quizData.length}</span><span id="q-progress">0 / ${quizData.length}</span></div>
+                  <div class="progress-bar"><div class="progress-fill" id="p-fill"></div></div>
+                  <div id="q-container">`;
+
+      quizData.forEach((q, i) => {
+        html += `<div class="q-card" id="q-${i}">
+          <div class="q-title">${i+1}. ${q[0]}</div>
+          <div class="q-options">`;
+        q[1].forEach((opt, j) => {
+          html += `<label class="q-opt"><input type="radio" name="q${i}" value="${j}" onchange="updateProg()"><span><b>${letters[j]}.</b> ${opt}</span></label>`;
+        });
+        html += `</div><div class="q-feedback" id="f-${i}"></div></div>`;
+      });
+
+      html += `</div>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" onclick="gradeQuiz()">تصحيح الاختبار</button>
+          <button class="btn btn-outline" onclick="resetQuiz()">إعادة المحاولة</button>
+        </div>
+        <div class="result-box" id="result"><h3>النتيجة</h3><div class="result-score" id="score"></div><p id="msg"></p></div>`;
+
+      app.innerHTML = html;
+    });
+
+    function updateProg() {
+      const total = quizData.length;
+      const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+      document.getElementById("q-progress").textContent = `${answered} / ${total}`;
+      document.getElementById("p-fill").style.width = `${(answered/total)*100}%`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const card = document.getElementById(`q-${i}`);
+        const fb = document.getElementById(`f-${i}`);
+        card.style.borderColor = "var(--line)";
+        fb.className = "q-feedback";
+        
+        if (chosen && Number(chosen.value) === q[2]) {
+          score++;
+          card.style.borderColor = "var(--success)";
+          fb.classList.add("ok");
+          fb.innerHTML = "إجابة صحيحة ✓";
+        } else {
+          card.style.borderColor = "var(--danger)";
+          fb.classList.add("no");
+          fb.innerHTML = `الإجابة الصحيحة: ${['أ','ب','ج','د'][q[2]]}. ${q[1][q[2]]}`;
+        }
+      });
+      document.getElementById("result").style.display = "block";
+      document.getElementById("score").textContent = `${score} / ${quizData.length}`;
+      document.getElementById("msg").textContent = score >= quizData.length*0.7 ? "ممتاز! أداء رائع." : "تحتاج إلى مراجعة بعض المفاهيم.";
+      document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.q-card').forEach(c => c.style.borderColor = "var(--line)");
+      document.querySelectorAll('.q-feedback').forEach(f => { f.className = "q-feedback"; f.innerHTML = ""; });
+      document.getElementById("result").style.display = "none";
+      updateProg();
+    }
+  </script>
+</body>
+</html>

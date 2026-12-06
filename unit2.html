@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الوحدة 2: الموارد التعليمية | AICourse</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* نفس التصميم الموحد */
+    :root{--navy:#07182a;--blue:#155e9e;--teal:#0b8b8b;--gold:#c98f2b;--ink:#14263a;--muted:#64748b;--bg:#f5f8fc;--line:#dde6ef;--card:#fff;--success:#14805e;--danger:#c0453e}
+    *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+    a{text-decoration:none;color:inherit}
+    .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .header-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;color:var(--navy)}
+    .brand svg{width:40px;height:40px;border-radius:12px}
+    .nav{display:flex;gap:8px}
+    .nav a{padding:8px 14px;border-radius:10px;font-size:0.9rem;font-weight:500;color:var(--ink);transition:.2s}
+    .nav a:hover,.nav a.active{background:var(--navy);color:#fff}
+    .hero{background:linear-gradient(135deg,var(--navy),#0f4d5c);color:#fff;padding:60px 24px;text-align:center}
+    .hero h1{font-size:2.2rem;margin:0 0 10px}
+    .hero p{color:#d7e6f5;max-width:700px;margin:0 auto}
+    .container{max-width:1180px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:250px 1fr;gap:30px}
+    .sidebar{position:sticky;top:100px;align-self:start;background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
+    .sidebar h3{margin:0 0 15px;font-size:1rem;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:10px}
+    .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:0.9rem;margin-bottom:4px;transition:.2s}
+    .sidebar a:hover{background:var(--bg);color:var(--blue)}
+    .content{background:var(--card);border-radius:20px;padding:30px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
+    .section{margin-bottom:40px;scroll-margin-top:90px}
+    .section h2{color:var(--navy);font-size:1.5rem;margin:0 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .section h3{color:var(--blue);font-size:1.1rem;margin:20px 0 10px}
+    .section p,.section li{color:var(--ink);font-size:0.95rem}
+    .callout{background:#fffaf0;border-right:4px solid var(--gold);padding:15px;border-radius:8px;margin:15px 0;color:#7a5b1c}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .table-wrap{overflow-x:auto;margin:15px 0}
+    table{width:100%;border-collapse:collapse;font-size:0.9rem}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+    th{background:var(--bg);color:var(--navy)}
+    .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
+    .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+    .progress-fill{height:100%;background:var(--teal);width:0%;transition:.3s}
+    .q-card{background:var(--bg);border:1px solid var(--line);padding:20px;border-radius:12px;margin-bottom:15px}
+    .q-title{font-weight:600;margin-bottom:12px;font-size:1rem}
+    .q-options{display:grid;gap:8px}
+    .q-opt{display:flex;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:.2s}
+    .q-opt:hover{border-color:var(--teal)}
+    .q-opt input{margin-top:5px;accent-color:var(--teal)}
+    .q-feedback{margin-top:10px;padding:10px;border-radius:8px;font-size:0.85rem;display:none}
+    .q-feedback.ok{display:block;background:#e6f6ef;color:var(--success)}
+    .q-feedback.no{display:block;background:#fdecea;color:var(--danger)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:8px;font-weight:600;border:none;cursor:pointer;transition:.2s;font-family:inherit}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-outline{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+    .btn:hover{opacity:0.9}
+    .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .result-box{display:none;text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:20px}
+    .result-score{font-size:2rem;font-weight:700;color:var(--blue)}
+    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#1a6fb5"/><path d="M14 33V15l10 12 10-12v18" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        AICourse
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="unit1.html">الوحدة 1</a>
+        <a href="unit2.html" class="active">الوحدة 2</a>
+        <a href="unit3.html">الوحدة 3</a>
+        <a href="final-exam.html">الاختبار النهائي</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>الوحدة الثانية: الموارد التعليمية</h1>
+    <p>تصميم الموارد التعليمية باستخدام الذكاء الاصطناعي.</p>
+  </section>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>محتويات الوحدة</h3>
+      <a href="#obj">أهداف التعلم</a>
+      <a href="#concepts">المفاهيم الأساسية</a>
+      <a href="#workflow">مراحل الدمج</a>
+      <a href="#tools">الأدوات</a>
+      <a href="#ethics">الأخلاقيات</a>
+      <a href="#quiz" style="color:var(--teal);font-weight:bold">الاختبار</a>
+    </aside>
+
+    <main class="content">
+      <section id="obj" class="section">
+        <h2>أهداف التعلم</h2>
+        <div class="grid-2">
+          <div class="box"><h3>البحث والإنتاج</h3><p>استخدام الأدوات الذكية لجمع الموارد وإنشاء النصوص والصور.</p></div>
+          <div class="box"><h3>التقييم والتخصيص</h3><p>إعداد اختبارات تكيفية وتقديم تغذية راجعة وتحليل النتائج.</p></div>
+        </div>
+      </section>
+
+      <section id="workflow" class="section">
+        <h2>مراحل دمج الموارد</h2>
+        <ol>
+          <li><strong>تحليل الاحتياجات:</strong> تحديد الكفاءات والمستويات.</li>
+          <li><strong>اختيار الموارد:</strong> انتقاء الأدوات المتوافقة مع الأهداف.</li>
+          <li><strong>تخطيط التعلم:</strong> تحديد متى وكيف تستخدم الموارد.</li>
+          <li><strong>التنفيذ:</strong> دمج الموارد الرقمية والتقليدية.</li>
+          <li><strong>التقويم:</strong> قياس أثر الموارد وجمع الآراء.</li>
+        </ol>
+      </section>
+
+      <section id="tools" class="section">
+        <h2>أدوات تعليمية</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>الأداة</th><th>الاستخدام</th></tr>
+            <tr><td>ChatGPT</td><td>توليد النصوص والشروحات والسيناريوهات.</td></tr>
+            <tr><td>DALL·E</td><td>توليد الصور من الأوصاف النصية.</td></tr>
+            <tr><td>Synthesia</td><td>إنشاء فيديوهات بشخصيات افتراضية.</td></tr>
+            <tr><td>QuizGecko</td><td>إنشاء أسئلة واختبارات.</td></tr>
+            <tr><td>Nearpod</td><td>تقديم دروس وأنشطة تفاعلية.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="ethics" class="section">
+        <h2>الأخلاقيات والتحديات</h2>
+        <p>الدقة والتحقق، التحيز والإنصاف، الخصوصية، الملكية الفكرية. المعلم يراجع ويصحح ويتخذ القرار التربوي.</p>
+      </section>
+
+      <section id="quiz" class="section">
+        <h2>اختبار الوحدة الثانية</h2>
+        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
+        <div id="quiz-app"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const quizData = [
+      ["ما الهدف الأساسي من توظيف الذكاء الاصطناعي في التعليم؟",["استبدال المعلم تماماً","تحسين تصميم وإنتاج الموارد التعليمية","إلغاء التقييم","تقليل مشاركة المتعلم"],1],
+      ["أي مما يلي يمثل أحد أدوار الذكاء الاصطناعي في الهندسة التعليمية؟",["تخصيص مسارات التعلم","إلغاء الأهداف التعليمية","منع التعلم التعاوني","إلغاء المحتوى الدراسي"],0],
+      ["وفق الأرقام المعروضة في المقرر، ما نسبة انخفاض وقت البحث عن المحتوى؟",["20%","35%","45%","60%"],2],
+      ["ما المقصود بتخصيص مسارات التعلم؟",["تقديم درس واحد للجميع","تكييف التعلم وفق احتياجات المتعلم","إلغاء الفروق الفردية","توحيد الاختبارات"],1],
+      ["أي مما يلي يعد مورداً تعليمياً؟",["الفيديو التعليمي","البودكاست","المحاكاة","جميع ما سبق"],3],
+      ["ما الفائدة الأساسية للذكاء الاصطناعي في البحث عن المحتوى؟",["زيادة وقت البحث","توفير الوقت وفرز الموارد","إلغاء المراجع","منع التحليل"],1],
+      ["ما الذي يساعد الذكاء الاصطناعي على اكتشافه عند تحليل المحتوى؟",["النقاط الناقصة والعلاقات بين الموضوعات","أسماء الطلاب فقط","درجات المعلم","عدد الكتب فقط"],0],
+      ["أي أداة ترتبط بتوليد الصور من الأوصاف النصية؟",["Jasper","DALL·E","DeepL","QuizGecko"],1],
+      ["ما الوظيفة الأساسية لأداة Synthesia؟",["إنشاء فيديو بشخصيات افتراضية","تحليل البيانات","ترجمة النصوص","إنشاء قواعد البيانات"],0],
+      ["أي أداة ترتبط بكتابة المقالات وتلخيص النصوص؟",["Jasper","PhET","Nearpod","Reverso"],0],
+      ["ما الاستخدام الرئيسي لـ ChatGPT في المقرر؟",["توليد النصوص والشروحات والسيناريوهات","تصنيع الأجهزة","إدارة الشبكات","تصنيع الروبوتات"],0],
+      ["أي مجموعة تمثل أدوات للمحادثة وتوليد النصوص؟",["ChatGPT وGemini وPerplexity","DALL·E وPhET وBioRender","DeepL وReverso فقط","Quizizz وNearpod فقط"],0],
+      ["أي منصة وردت ضمن الأدوات المخصصة للمعلمين؟",["Magic School AI","PhET","BioRender","Jupyter"],0],
+      ["ما وظيفة DeepL؟",["الترجمة","إنشاء الفيديو","التجميع الإحصائي","إنشاء الاختبارات"],0],
+      ["أي أداة ترتبط بكتابة الشيفرات البرمجية؟",["GitHub Copilot","Synthesia","Jasper","QuizGecko"],0],
+      ["ما استخدام PhET في التعليم؟",["المحاكاة العلمية","كتابة المقالات","الترجمة","إدارة البريد"],0],
+      ["ما وظيفة BioRender؟",["إنشاء الرسوم العلمية","إنشاء الاختبارات","تحليل التاريخ","تخطيط الدروس"],0],
+      ["أي أداة ترتبط بإنشاء الاختبارات والأسئلة؟",["QuizGecko","DALL·E","DeepL","Jupyter"],0],
+      ["ما وظيفة Canva AI؟",["تصميم الرسوم والموارد البصرية","تحليل المسارات فقط","تصحيح كل الاختبارات","ترجمة المحادثات"],0],
+      ["ما المقصود بالوسائط المتعددة التعليمية؟",["دمج النص والصورة والصوت والفيديو","استخدام النص فقط","استخدام الاختبارات فقط","إلغاء الصور"],0],
+      ["ما الهدف من تبسيط اللغة العلمية المعقدة؟",["جعل المحتوى أوضح وأسهل","زيادة صعوبة التعلم","تقليل الفهم","إلغاء المصطلحات كلها"],0],
+      ["أي مما يلي مثال على نشاط تعليمي تفاعلي؟",["لعبة تعليمية ومحاكاة","قراءة قائمة دون تفاعل","نسخ النص فقط","حفظ العناوين فقط"],0],
+      ["كيف يدعم الذكاء الاصطناعي الأنشطة التعليمية؟",["إنشاء تمارين وفق مستوى المتعلم","تقديم أنشطة موحدة دائماً","إلغاء التغذية الراجعة","منع المشاركة"],0],
+      ["ما المقصود بالتقييم التكيفي؟",["تعديل التقييم وفق إجابات المتعلم","اختبار ثابت لا يتغير","إلغاء الاختبارات","تقييم المعلم فقط"],0],
+      ["ما المقصود بالتغذية الراجعة الآلية؟",["تقديم ملاحظات وتصحيحات بصورة مؤتمتة","منع الطالب من معرفة أخطائه","درجات دون تفسير","إلغاء مراجعة الإجابات"],0],
+      ["ما فائدة تحليل نتائج التقييمات؟",["اكتشاف الصعوبات وتحسين المقرر","زيادة الواجبات فقط","إلغاء الأهداف","منع تطوير المحتوى"],0],
+      ["ما معنى STEM؟",["العلوم والتكنولوجيا والهندسة والرياضيات","العلوم الاجتماعية والتاريخ","اللغات والتواصل","التعليم الإلكتروني فقط"],0],
+      ["أي مجال يستفيد من المحاكاة العلمية والمختبرات الافتراضية؟",["العلوم والتكنولوجيا","اللغات فقط","الأدب فقط","التاريخ فقط"],0],
+      ["أي استخدام يناسب مجال اللغات والتواصل؟",["المحادثات وتمارين الكتابة والترجمة","المختبرات الكيميائية فقط","التجارب الفيزيائية فقط","بيانات الطقس فقط"],0],
+      ["أي تطبيق يناسب العلوم الإنسانية والاجتماعية؟",["تحليل النصوص التاريخية ودراسات الحالة","كتابة الشيفرات فقط","الدوائر الكهربائية","المحاكاة الكيميائية"],0],
+      ["ما أول مرحلة في دمج الموارد التعليمية؟",["تحليل الاحتياجات","التنفيذ","التقويم","نشر المحتوى"],0],
+      ["ماذا تتضمن مرحلة تحليل الاحتياجات؟",["تحديد المهارات والمستويات والصعوبات","اختيار الألوان فقط","نشر الاختبارات","إعداد الشهادات"],0],
+      ["ما الهدف من مرحلة اختيار الموارد؟",["انتقاء موارد تتوافق مع أهداف المقرر","اختيار الأشهر فقط","استخدام كل الأدوات","إلغاء الموارد التقليدية"],0],
+      ["ما المقصود بمرحلة تخطيط التعلم؟",["تحديد كيفية وموعد توظيف الموارد","تصحيح الاختبارات فقط","حذف الأنشطة","تغيير أهداف المقرر"],0],
+      ["ما الهدف من مرحلة التقويم بعد التنفيذ؟",["قياس أثر الموارد وجمع آراء الطلاب","حذف النتائج","زيادة المحتوى دون مراجعة","إلغاء التغذية الراجعة"],0],
+      ["ما المقصود بـ Prompt Engineering؟",["هندسة وصياغة الأوامر والتوجيهات","تصميم الأجهزة","برمجة قواعد البيانات فقط","تحليل الصور الطبية"],0],
+      ["ما المقصود بمعالجة اللغة الطبيعية NLP؟",["تعامل الحاسوب مع اللغة البشرية","تصنيع الروبوتات فقط","تصميم المختبرات","إدارة قواعد البيانات"],0],
+      ["ما المقصود بالتعلم الآلي Machine Learning؟",["استخلاص الأنماط والتعلم من البيانات","كتابة النصوص يدوياً فقط","إلغاء تحليل البيانات","تصميم الصور فقط"],0],
+      ["ما المقصود بالتجميع Clustering؟",["تقسيم البيانات إلى مجموعات متشابهة","ترجمة النصوص","إنشاء الفيديوهات","تصحيح الإملاء"],0],
+      ["ما الهدف من خوارزمية K-means؟",["تقليل المسافات داخل المجموعة وزيادة الاختلاف بينها","زيادة التشابه بين كل المجموعات","ترجمة النصوص","إنشاء العروض"],0],
+      ["ما المقصود بالتقييم الخفي Stealth Assessment؟",["دمج التقييم داخل الأنشطة دون اختبار ظاهر","إلغاء التقويم","امتحان نهائي فقط","تقييم المعلم دون الطالب"],0],
+      ["ما أحد المخاطر الأخلاقية لاستخدام الذكاء الاصطناعي؟",["التحيز في المحتوى","تحسين الوضوح","توفير الوقت","تنويع الأنشطة"],0],
+      ["ما الإجراء الصحيح لحماية خصوصية المتعلمين؟",["عدم إدخال بيانات حساسة في أدوات غير مصرح بها","نشر بيانات الطلاب","مشاركة كلمات المرور","إرسال السجلات للجميع"],0],
+      ["ما المقصود بالانتحال في استخدام الذكاء الاصطناعي؟",["نسبة إنتاج مولد إلى النفس دون الإفصاح المناسب","مراجعة المحتوى","التحقق من المصادر","تعديل المحتوى"],0],
+      ["كيف يمكن الحد من الأخطاء المعلوماتية؟",["التحقق من المحتوى ومقارنته بالمراجع","نسخ المخرجات مباشرة","الاعتماد على إجابة واحدة","تجنب المراجعة"],0],
+      ["ما الموقف الصحيح من الذكاء الاصطناعي في التعليم؟",["أداة مساندة للمعلم وليست بديلاً عنه","بديل كامل للمعلم","مصدر لا يخطئ","صاحب القرار الوحيد"],0],
+      ["ما المقصود بالمواءمة التربوية؟",["استخدام الأداة بما يخدم أهداف المقرر","استخدام الأداة لمجرد التجربة","إنتاج محتوى خارج الموضوع","إلغاء المخرجات"],0],
+      ["لماذا ينبغي التدرج في استخدام أدوات الذكاء الاصطناعي؟",["لمراعاة مستوى المتعلمين واحتياجاتهم","لمنع التعلم الرقمي","لزيادة صعوبة المهام","لإلغاء الأنشطة"],0],
+      ["ما المقصود بالشفافية في استخدام الذكاء الاصطناعي؟",["الإفصاح عن استخدامه وتوضيح دوره","إخفاء استخدامه دائماً","نسبة كل المخرجات للطالب","عدم توثيق المصادر"],0],
+      ["ما الدور الذي يتجه إليه مصمم التعليم؟",["مقيّم ومنسق ومبتكر تربوي للمحتوى","ناسخ للمحتوى فقط","مستخدم دون مراجعة","مستغنٍ عن الخبرة التربوية"],0],
+      ["ما الذي يضمن جودة دمج الذكاء الاصطناعي؟",["المواءمة والخبرة البشرية والأخلاقيات والتحقق","السرعة وحدها","كثرة الأدوات","الاعتماد الكامل على المخرجات"],0]
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const app = document.getElementById("quiz-app");
+      const letters = ['أ','ب','ج','د'];
+      let html = `<div class="quiz-header"><span>إجمالي الأسئلة: ${quizData.length}</span><span id="q-progress">0 / ${quizData.length}</span></div>
+                  <div class="progress-bar"><div class="progress-fill" id="p-fill"></div></div>
+                  <div id="q-container">`;
+      quizData.forEach((q, i) => {
+        html += `<div class="q-card" id="q-${i}"><div class="q-title">${i+1}. ${q[0]}</div><div class="q-options">`;
+        q[1].forEach((opt, j) => {
+          html += `<label class="q-opt"><input type="radio" name="q${i}" value="${j}" onchange="updateProg()"><span><b>${letters[j]}.</b> ${opt}</span></label>`;
+        });
+        html += `</div><div class="q-feedback" id="f-${i}"></div></div>`;
+      });
+      html += `</div><div class="quiz-actions"><button class="btn btn-primary" onclick="gradeQuiz()">تصحيح الاختبار</button><button class="btn btn-outline" onclick="resetQuiz()">إعادة المحاولة</button></div><div class="result-box" id="result"><h3>النتيجة</h3><div class="result-score" id="score"></div><p id="msg"></p></div>`;
+      app.innerHTML = html;
+    });
+
+    function updateProg() {
+      const total = quizData.length;
+      const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+      document.getElementById("q-progress").textContent = `${answered} / ${total}`;
+      document.getElementById("p-fill").style.width = `${(answered/total)*100}%`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const card = document.getElementById(`q-${i}`);
+        const fb = document.getElementById(`f-${i}`);
+        card.style.borderColor = "var(--line)"; fb.className = "q-feedback";
+        if (chosen && Number(chosen.value) === q[2]) {
+          score++; card.style.borderColor = "var(--success)"; fb.classList.add("ok"); fb.innerHTML = "إجابة صحيحة ✓";
+        } else {
+          card.style.borderColor = "var(--danger)"; fb.classList.add("no"); fb.innerHTML = `الإجابة الصحيحة: ${['أ','ب','ج','د'][q[2]]}. ${q[1][q[2]]}`;
+        }
+      });
+      document.getElementById("result").style.display = "block";
+      document.getElementById("score").textContent = `${score} / ${quizData.length}`;
+      document.getElementById("msg").textContent = score >= quizData.length*0.7 ? "ممتاز! أداء رائع." : "تحتاج إلى مراجعة بعض المفاهيم.";
+      document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.q-card').forEach(c => c.style.borderColor = "var(--line)");
+      document.querySelectorAll('.q-feedback').forEach(f => { f.className = "q-feedback"; f.innerHTML = ""; });
+      document.getElementById("result").style.display = "none"; updateProg();
+    }
+  </script>
+</body>
+</html>

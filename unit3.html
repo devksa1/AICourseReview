@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الوحدة 3: التعليم الترفيهي | AICourse</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#07182a;--blue:#155e9e;--teal:#0b8b8b;--gold:#c98f2b;--ink:#14263a;--muted:#64748b;--bg:#f5f8fc;--line:#dde6ef;--card:#fff;--success:#14805e;--danger:#c0453e}
+    *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+    a{text-decoration:none;color:inherit}
+    .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .header-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;color:var(--navy)}
+    .brand svg{width:40px;height:40px;border-radius:12px}
+    .nav{display:flex;gap:8px}
+    .nav a{padding:8px 14px;border-radius:10px;font-size:0.9rem;font-weight:500;color:var(--ink);transition:.2s}
+    .nav a:hover,.nav a.active{background:var(--navy);color:#fff}
+    .hero{background:linear-gradient(135deg,var(--navy),#0f4d5c);color:#fff;padding:60px 24px;text-align:center}
+    .hero h1{font-size:2.2rem;margin:0 0 10px}
+    .hero p{color:#d7e6f5;max-width:700px;margin:0 auto}
+    .container{max-width:1180px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:250px 1fr;gap:30px}
+    .sidebar{position:sticky;top:100px;align-self:start;background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
+    .sidebar h3{margin:0 0 15px;font-size:1rem;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:10px}
+    .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:0.9rem;margin-bottom:4px;transition:.2s}
+    .sidebar a:hover{background:var(--bg);color:var(--blue)}
+    .content{background:var(--card);border-radius:20px;padding:30px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
+    .section{margin-bottom:40px;scroll-margin-top:90px}
+    .section h2{color:var(--navy);font-size:1.5rem;margin:0 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .section h3{color:var(--blue);font-size:1.1rem;margin:20px 0 10px}
+    .section p,.section li{color:var(--ink);font-size:0.95rem}
+    .callout{background:#fffaf0;border-right:4px solid var(--gold);padding:15px;border-radius:8px;margin:15px 0;color:#7a5b1c}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .table-wrap{overflow-x:auto;margin:15px 0}
+    table{width:100%;border-collapse:collapse;font-size:0.9rem}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+    th{background:var(--bg);color:var(--navy)}
+    .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
+    .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
+    .progress-fill{height:100%;background:var(--teal);width:0%;transition:.3s}
+    .q-card{background:var(--bg);border:1px solid var(--line);padding:20px;border-radius:12px;margin-bottom:15px}
+    .q-title{font-weight:600;margin-bottom:12px;font-size:1rem}
+    .q-options{display:grid;gap:8px}
+    .q-opt{display:flex;gap:10px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:.2s}
+    .q-opt:hover{border-color:var(--teal)}
+    .q-opt input{margin-top:5px;accent-color:var(--teal)}
+    .q-feedback{margin-top:10px;padding:10px;border-radius:8px;font-size:0.85rem;display:none}
+    .q-feedback.ok{display:block;background:#e6f6ef;color:var(--success)}
+    .q-feedback.no{display:block;background:#fdecea;color:var(--danger)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;border-radius:8px;font-weight:600;border:none;cursor:pointer;transition:.2s;font-family:inherit}
+    .btn-primary{background:var(--blue);color:#fff}
+    .btn-outline{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+    .btn:hover{opacity:0.9}
+    .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .result-box{display:none;text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:20px}
+    .result-score{font-size:2rem;font-weight:700;color:var(--blue)}
+    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="14" fill="#1a6fb5"/><path d="M14 33V15l10 12 10-12v18" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        AICourse
+      </a>
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="unit1.html">الوحدة 1</a>
+        <a href="unit2.html">الوحدة 2</a>
+        <a href="unit3.html" class="active">الوحدة 3</a>
+        <a href="final-exam.html">الاختبار النهائي</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>الوحدة الثالثة: التعليم الترفيهي والتلعيب</h1>
+    <p>التعلم باللعب في عصر الذكاء الاصطناعي.</p>
+  </section>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h3>محتويات الوحدة</h3>
+      <a href="#obj">أهداف التعلم</a>
+      <a href="#concepts">المفاهيم الأساسية</a>
+      <a href="#plot">نموذج P.L.O.T</a>
+      <a href="#tools">الأدوات</a>
+      <a href="#benefits">المزايا والتحديات</a>
+      <a href="#quiz" style="color:var(--teal);font-weight:bold">الاختبار</a>
+    </aside>
+
+    <main class="content">
+      <section id="obj" class="section">
+        <h2>أهداف التعلم</h2>
+        <div class="grid-2">
+          <div class="box"><h3>التمييز والتحليل</h3><p>الفرق بين التعليم الترفيهي والتلعيب والألعاب الجادة.</p></div>
+          <div class="box"><h3>التصميم والاختيار</h3><p>تطبيق نموذج P.L.O.T واختيار المنصات الملائمة.</p></div>
+        </div>
+      </section>
+
+      <section id="plot" class="section">
+        <h2>نموذج P.L.O.T</h2>
+        <ul>
+          <li><strong>P - Preparation:</strong> التحضير وتحديد الجمهور والسياق.</li>
+          <li><strong>L - Ludic Design:</strong> التصميم اللعبي واختيار آليات اللعب.</li>
+          <li><strong>O - Objectives & Strategies:</strong> الأهداف الذكية والاستراتيجيات.</li>
+          <li><strong>T - Task Implementation:</strong> تنفيذ المهام وتقسيمها لخطوات صغيرة.</li>
+        </ul>
+        <div class="callout">النموذج تكراري: تُختبر اللعبة وتُجمع الملاحظات ثم تُعدّل وتُحسّن طوال دورة التطوير.</div>
+      </section>
+
+      <section id="tools" class="section">
+        <h2>أدوات التلعيب</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>الأداة</th><th>الاستخدام</th></tr>
+            <tr><td>Quizlet</td><td>بطاقات تعليمية وألعاب ذاكرة.</td></tr>
+            <tr><td>Prodigy</td><td>لعبة رياضيات تكيفية.</td></tr>
+            <tr><td>Kahoot!</td><td>مسابقات صفية تفاعلية.</td></tr>
+            <tr><td>Wordwall</td><td>أنشطة وألعاب تعليمية قابلة للتخصيص.</td></tr>
+            <tr><td>Genially</td><td>ألعاب هروب رقمية وعروض تفاعلية.</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="quiz" class="section">
+        <h2>اختبار الوحدة الثالثة</h2>
+        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
+        <div id="quiz-app"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const quizData = [
+      ["ما المقصود بالتلعيب؟",["تحويل كل درس إلى لعبة فيديو كاملة","استخدام عناصر وآليات اللعب في سياق غير لعبي مثل التعليم","اللعب الحر دون أهداف","استبدال المعلم باللعبة"],1],
+      ["ما الفرق الأساسي بين التلعيب واللعبة الجادة؟",["لا يوجد فرق","التلعيب يضيف عناصر لعب إلى سياق غير لعبي، واللعبة الجادة لعبة كاملة لها غرض يتجاوز الترفيه","اللعبة الجادة لا تحتوي أهدافًا","التلعيب يتطلب دائمًا لعبة فيديو"],1],
+      ["أي مما يلي مثال على عنصر لعب ذاتي؟",["التعاون بين الفرق","لوحة المتصدرين","النقاط والشارات والمستويات","المناقشة الجماعية"],2],
+      ["أي عنصر يعد اجتماعيًا في تصنيف عناصر اللعبة؟",["الشارات","النقاط","المستويات","لوحات النتائج والتفاعل التعاوني أو التنافسي"],3],
+      ["ما الهدف التربوي من استخدام اللعب؟",["زيادة وقت الشاشة فقط","تحفيز الانخراط في أنشطة تقود إلى التعلم","إلغاء التقييم","تقليل التواصل"],1],
+      ["أي مما يلي ليس ضمانًا تلقائيًا يقدمه التلعيب؟",["زيادة فرص التغذية الراجعة","رفع التفاعل المحتمل","تحقيق تعلم عميق بمجرد إضافة النقاط","إتاحة التعلم بالتجربة والخطأ"],2],
+      ["ما المقصود بالتغذية الراجعة الفورية في اللعبة؟",["تقديم استجابة بعد فترة طويلة","إبلاغ المتعلم بنتيجة أدائه مباشرة لمساعدته على التصحيح","إظهار ترتيب الصف فقط","إلغاء المحاولة الثانية"],1],
+      ["ما أحد مخاطر الإفراط في التلعيب؟",["تعزيز الفهم دائمًا","تحويل التعلم إلى مطاردة للنقاط والمكافآت بدل المعنى","زيادة الاستقلالية دائمًا","اختفاء الفروق الفردية"],1],
+      ["ما المقصود بالتعلم باللعب؟",["تعلم يحدث من خلال نشاط لعب مصمم أو موجه","حفظ القواعد فقط","مشاهدة فيديو ترفيهي","إجراء اختبار نهائي فقط"],0],
+      ["ما الذي يميز ألعاب الهروب التعليمية؟",["تعتمد على الحظ وحده","حل سلسلة من الألغاز والتحديات المرتبطة بالمحتوى لتحقيق هدف أو فتح مخرج","لا تحتاج تعاونًا","لا تتضمن تقويمًا"],1],
+      ["ما العنصر المحوري في لعبة الهروب التعليمية؟",["المفتاح أو الحل الذي يتم الوصول إليه بعد حل الأدلة","عدد الإعلانات","سرعة الإنترنت فقط","اسم المنصة"],0],
+      ["لماذا تناسب ألعاب الهروب التعلم التعاوني؟",["لأنها تمنع تبادل الأدوار","لأن أفراد الفريق يساهمون بمهارات مختلفة لحل التحدي","لأن طالبًا واحدًا ينفذ كل شيء","لأنها تلغي التواصل"],1],
+      ["ما الذي ينبغي أن ترتبط به ألغاز لعبة الهروب؟",["موضوع عشوائي","أهداف ومحتوى التعلم","مستوى صعوبة غير معلوم","معلومات خارج المقرر فقط"],1],
+      ["في نموذج P.L.O.T، ماذا تعني P؟",["Preparation / التحضير","Points / النقاط","Play / اللعب","Performance / الأداء"],0],
+      ["في نموذج P.L.O.T، ماذا تعني L؟",["Language / اللغة","Ludic Design / التصميم اللعبي","Level / المستوى","Learning / التعلم"],1],
+      ["في نموذج P.L.O.T، ماذا تعني O؟",["Objectives & Strategies / الأهداف والاستراتيجيات","Online / عبر الإنترنت","Options / الخيارات","Outcomes / النتائج"],0],
+      ["في نموذج P.L.O.T، ماذا تعني T؟",["Technology / التقنية","Testing / الاختبار","Task Implementation / تنفيذ المهام","Team / الفريق"],2],
+      ["ما أول ما يدرسه المصمم في مرحلة التحضير P؟",["لون الشارات","الجمهور المستهدف والسياق","الموسيقى فقط","لوحة المتصدرين"],1],
+      ["لماذا نحلل الجمهور المستهدف؟",["لتحديد عمره وقدراته ومعرفته السابقة ودوافعه واحتياجاته","لتحديد اسم اللعبة فقط","لتقليل عدد الأهداف","لإلغاء التقييم"],0],
+      ["أي وسيلة وردت لتحديد احتياجات المتعلمين واهتماماتهم؟",["الاستبيانات والمقابلات ومجموعات النقاش","النقاط والشارات","لوحات النتائج","المؤثرات الصوتية"],0],
+      ["ما أهمية فهم السياق قبل تصميم اللعبة؟",["تجاهل الأجهزة المتاحة","مواءمة اللعبة مع بيئة التعلم والوقت والموارد وحجم المجموعة","اختيار موسيقى اللعبة","زيادة صعوبة اللعبة"],1],
+      ["ما الذي يركز عليه التصميم اللعبي L؟",["آليات اللعب والسرد وبناء تجربة جذابة وهادفة","الدرجات النهائية فقط","كتابة تقرير إداري","اختيار منصة اجتماعات"],0],
+      ["أي نوع من الألعاب ذُكر مثالًا في مرحلة التصميم؟",["المغامرة أو الألغاز أو المحاكاة","المحاسبة فقط","الرسائل النصية فقط","الجداول الحسابية فقط"],0],
+      ["كيف ينبغي أن تكون طريقة اللعب؟",["محفزة ولكن غير محبطة","معقدة لدرجة تمنع التقدم","تعتمد على الحظ فقط","دون قواعد واضحة"],0],
+      ["ما وظيفة السرد القصصي في اللعبة؟",["إضافة سياق جذاب ومرتبط بأهداف التعلم","إخفاء الأهداف","إطالة وقت اللعب فقط","استبدال المحتوى العلمي"],0],
+      ["ما الذي يجب مراعاته عند كتابة حوارات اللعبة؟",["أن تكون مناسبة للعمر والثقافة وتدعم التفاعل","أن تكون طويلة دائمًا","أن تكون منفصلة عن الهدف","أن تستخدم مصطلحات غير مفهومة"],0],
+      ["ما المقصود بأهداف SMART؟",["أهداف محددة وقابلة للقياس والتحقيق وذات صلة ومحددة زمنيًا","أهداف عامة وغير قابلة للقياس","أهداف تعتمد على الحظ","أهداف ترفيهية فقط"],0],
+      ["لماذا يجب أن يكون المحتوى اللغوي والثقافي مناسبًا؟",["لضمان الشمولية والاحترام والملاءمة للجمهور","لزيادة المنافسة","لتوحيد جميع المتعلمين","لإلغاء اختلاف الخلفيات"],0],
+      ["أي مما يلي استراتيجية تعلم يمكن تضمينها في اللعبة؟",["التغذية الراجعة والدعم والتعاون","إخفاء القواعد","منع المحاولات","إلغاء الحوار"],0],
+      ["ما الذي يحدث في مرحلة تنفيذ المهام T؟",["تحويل الأهداف إلى مهام وأنشطة قابلة للتنفيذ داخل اللعبة","اختيار الجمهور فقط","تحديد عنوان المقرر","كتابة قائمة المراجع"],0],
+      ["ما خصائص المهام الصغيرة الجيدة؟",["واضحة ومحفزة ومرتبطة مباشرة بالأهداف","غامضة وغير مترابطة","طويلة جدًا دائمًا","تعتمد على الحظ"],0],
+      ["ما الذي يتضمنه سيناريو اللعبة وخطتها؟",["تسلسل الأحداث والحوارات والتفاعلات ومسار التقدم","عدد الطلاب فقط","قائمة الكتب فقط","نتائج الاختبار النهائي فقط"],0],
+      ["ما المقصود بالدعم التربوي Scaffolding؟",["تقديم تلميحات وبرامج تعليمية وتغذية راجعة حسب الحاجة","إعطاء الإجابة دائمًا","منع المتعلم من المحاولة","إلغاء التدرج"],0],
+      ["ما الدور الممكن للمعلم أثناء اللعب؟",["ميسر ومنسق يقدم النصائح والدعم ويستخدم اللعبة للتقويم","متفرج لا يتدخل أبدًا","منافس للمتعلمين","بديل عن المحتوى"],0],
+      ["لماذا تعد عملية تصميم اللعبة تكرارية؟",["لأنها تسمح بالتعديل والتحسين بناء على الاختبارات والتعليقات","لأنها تمنع التقييم","لأنها لا تحتاج تخطيطًا","لأنها تنتهي قبل التجربة"],0],
+      ["ما الذي يميز الألعاب الجادة؟",["دمج محتوى أو هدف جاد في تجربة لعب كاملة","استخدام نقاط فقط في محاضرة","أنها للترفيه دون هدف آخر","أنها لا تحتوي قواعد"],0],
+      ["أي مثال يمثل التلعيب في درس تقليدي؟",["إضافة نقاط وشارات ومستويات إلى أنشطة التعلم","بناء لعبة فيديو كاملة مستقلة","مشاهدة فيلم ترفيهي","إلغاء المهام"],0],
+      ["أي أداة في الملف تستخدم بطاقات تعليمية وألعاب ذاكرة واختبارات؟",["Quizlet","Prodigy","LearningRO","ProProfs Training Maker"],0],
+      ["أي منصة ارتبطت بلعبة تعليمية في الرياضيات وتكييف مستوى التحديات؟",["Quizlet","Prodigy","Zotero","Voyant"],1],
+      ["أي منصة ذُكرت كنظام إدارة تعلم يتضمن الشارات والنقاط ولوحات المتصدرين؟",["ProProfs Training Maker","Connected Papers","DeepL","Research Rabbit"],0],
+      ["ما الذي تقدمه LearningRO بحسب الملف؟",["دروسًا تفاعلية واختبارات وبطاقات ومساعدًا ذكيًا باسم Rotutor","تحليل الاستشهادات","إدارة المراجع","كشف التشابه النصي"],0],
+      ["ما فائدة البطاقات التعليمية الرقمية؟",["دعم الاسترجاع والمراجعة والتكرار","إلغاء التذكر","تقديم محاضرة طويلة","منع التقييم"],0],
+      ["ما الذي ينبغي فعله قبل اختيار منصة تلعيب؟",["مطابقة إمكاناتها للأهداف والجمهور والسياق والموارد","اختيار الأكثر شهرة فقط","استخدام كل الخصائص","تجاهل سهولة الوصول"],0],
+      ["كيف يمكن قياس فاعلية التلعيب؟",["بقياس تحقق الأهداف ومشاركة المتعلمين وجودة الأداء والتعلم","بعدد النقاط وحده","بعدد الألوان","بمدة اللعب فقط"],0],
+      ["ما الفرق بين المشاركة والتعلم؟",["المشاركة المرتفعة لا تعني بالضرورة تحقق التعلم","هما الشيء نفسه دائمًا","التعلم لا يحتاج أهدافًا","المشاركة تمنع التقويم"],0],
+      ["أي تصميم يقلل الإحباط؟",["تدرج مناسب في الصعوبة مع تلميحات وفرص للمحاولة","عقوبات قاسية على كل خطأ","ألغاز مستحيلة","غياب التغذية الراجعة"],0],
+      ["ما الاستخدام المسؤول للبيانات في منصات اللعب؟",["جمع الحد الضروري وحماية الخصوصية ومراعاة الموافقات","جمع كل البيانات دون سبب","نشر النتائج الشخصية علنًا","مشاركة كلمات المرور"],0],
+      ["لماذا يجب توفير بدائل للمتعلمين ذوي الاحتياجات المختلفة؟",["لضمان إمكانية الوصول والمشاركة العادلة","لزيادة صعوبة اللعبة","لإلغاء الأهداف","لتوحيد سرعة الجميع"],0],
+      ["ما العلاقة السليمة بين عناصر اللعب والأهداف التعليمية؟",["تُختار عناصر اللعب لخدمة الهدف لا لمجرد الزينة","تُضاف النقاط مهما كان المحتوى","تُختار المكافآت قبل معرفة الهدف","اللعب أهم من التعلم دائمًا"],0],
+      ["ما أفضل وصف لتصميم تعليمي ترفيهي ناجح؟",["تجربة ممتعة وملائمة ومرتبطة بأهداف واضحة وتخضع للتقويم والتحسين","لعبة جذابة بلا أهداف","منافسة بلا تغذية راجعة","نقاط وشارات دون محتوى"],0]
+    ];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const app = document.getElementById("quiz-app");
+      const letters = ['أ','ب','ج','د'];
+      let html = `<div class="quiz-header"><span>إجمالي الأسئلة: ${quizData.length}</span><span id="q-progress">0 / ${quizData.length}</span></div>
+                  <div class="progress-bar"><div class="progress-fill" id="p-fill"></div></div>
+                  <div id="q-container">`;
+      quizData.forEach((q, i) => {
+        html += `<div class="q-card" id="q-${i}"><div class="q-title">${i+1}. ${q[0]}</div><div class="q-options">`;
+        q[1].forEach((opt, j) => {
+          html += `<label class="q-opt"><input type="radio" name="q${i}" value="${j}" onchange="updateProg()"><span><b>${letters[j]}.</b> ${opt}</span></label>`;
+        });
+        html += `</div><div class="q-feedback" id="f-${i}"></div></div>`;
+      });
+      html += `</div><div class="quiz-actions"><button class="btn btn-primary" onclick="gradeQuiz()">تصحيح الاختبار</button><button class="btn btn-outline" onclick="resetQuiz()">إعادة المحاولة</button></div><div class="result-box" id="result"><h3>النتيجة</h3><div class="result-score" id="score"></div><p id="msg"></p></div>`;
+      app.innerHTML = html;
+    });
+
+    function updateProg() {
+      const total = quizData.length;
+      const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+      document.getElementById("q-progress").textContent = `${answered} / ${total}`;
+      document.getElementById("p-fill").style.width = `${(answered/total)*100}%`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((q, i) => {
+        const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+        const card = document.getElementById(`q-${i}`);
+        const fb = document.getElementById(`f-${i}`);
+        card.style.borderColor = "var(--line)"; fb.className = "q-feedback";
+        if (chosen && Number(chosen.value) === q[2]) {
+          score++; card.style.borderColor = "var(--success)"; fb.classList.add("ok"); fb.innerHTML = "إجابة صحيحة ✓";
+        } else {
+          card.style.borderColor = "var(--danger)"; fb.classList.add("no"); fb.innerHTML = `الإجابة الصحيحة: ${['أ','ب','ج','د'][q[2]]}. ${q[1][q[2]]}`;
+        }
+      });
+      document.getElementById("result").style.display = "block";
+      document.getElementById("score").textContent = `${score} / ${quizData.length}`;
+      document.getElementById("msg").textContent = score >= quizData.length*0.7 ? "ممتاز! أداء رائع." : "تحتاج إلى مراجعة بعض المفاهيم.";
+      document.getElementById("result").scrollIntoView({behavior:"smooth"});
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+      document.querySelectorAll('.q-card').forEach(c => c.style.borderColor = "var(--line)");
+      document.querySelectorAll('.q-feedback').forEach(f => { f.className = "q-feedback"; f.innerHTML = ""; });
+      document.getElementById("result").style.display = "none"; updateProg();
+    }
+  </script>
+</body>
+</html>
