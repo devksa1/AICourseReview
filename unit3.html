@@ -31,10 +31,21 @@
     .section p,.section li{color:var(--ink);font-size:0.95rem}
     .callout{background:#fffaf0;border-right:4px solid var(--gold);padding:15px;border-radius:8px;margin:15px 0;color:#7a5b1c}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
     .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .box h4{margin:0 0 5px;color:var(--navy);font-size:0.95rem}
+    .box p{margin:0;font-size:0.85rem;color:var(--muted)}
+    .map-container{background:var(--bg);padding:20px;border-radius:16px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .map-node{background:var(--card);border:1px solid var(--line);padding:10px 15px;border-radius:10px;text-align:center;font-size:0.85rem;width:100%;max-width:500px}
+    .map-root{background:var(--navy);color:#fff;font-weight:bold;border:none}
+    .map-arrow{color:var(--teal);font-size:1.2rem}
+    .map-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%}
+    .steps{display:grid;gap:10px}
+    .step{display:flex;gap:15px;align-items:flex-start;background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .step-num{background:var(--teal);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:0.9rem}
     .table-wrap{overflow-x:auto;margin:15px 0}
     table{width:100%;border-collapse:collapse;font-size:0.9rem}
-    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
     th{background:var(--bg);color:var(--navy)}
     .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
     .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
@@ -55,7 +66,7 @@
     .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
     .result-box{display:none;text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:20px}
     .result-score{font-size:2rem;font-weight:700;color:var(--blue)}
-    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2{grid-template-columns:1fr}}
+    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2,.grid-3,.map-row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -77,57 +88,127 @@
 
   <section class="hero">
     <h1>الوحدة الثالثة: التعليم الترفيهي والتلعيب</h1>
-    <p>التعلم باللعب في عصر الذكاء الاصطناعي.</p>
+    <p>اكتشف كيف تتحول آليات اللعب إلى خبرات تعلم هادفة، وكيف نصمم أنشطة وألعابًا تعليمية تراعي المتعلم والسياق والأهداف.</p>
   </section>
 
   <div class="container">
     <aside class="sidebar">
       <h3>محتويات الوحدة</h3>
-      <a href="#obj">أهداف التعلم</a>
-      <a href="#concepts">المفاهيم الأساسية</a>
-      <a href="#plot">نموذج P.L.O.T</a>
-      <a href="#tools">الأدوات</a>
-      <a href="#benefits">المزايا والتحديات</a>
-      <a href="#quiz" style="color:var(--teal);font-weight:bold">الاختبار</a>
+      <a href="#obj">01 · أهداف التعلم</a>
+      <a href="#concepts">02 · المفاهيم الأساسية</a>
+      <a href="#map">03 · خريطة المفاهيم</a>
+      <a href="#mechanics">04 · عناصر اللعب</a>
+      <a href="#plot">05 · نموذج P.L.O.T</a>
+      <a href="#escape">06 · ألعاب الهروب</a>
+      <a href="#tools">07 · الأدوات والمنصات</a>
+      <a href="#benefits">08 · المزايا والتحديات</a>
+      <a href="#quiz" style="color:var(--teal);font-weight:bold">09 · الاختبار</a>
     </aside>
 
     <main class="content">
       <section id="obj" class="section">
         <h2>أهداف التعلم</h2>
         <div class="grid-2">
-          <div class="box"><h3>التمييز والتحليل</h3><p>الفرق بين التعليم الترفيهي والتلعيب والألعاب الجادة.</p></div>
-          <div class="box"><h3>التصميم والاختيار</h3><p>تطبيق نموذج P.L.O.T واختيار المنصات الملائمة.</p></div>
+          <div class="box"><h4>التمييز بين المفاهيم</h4><p>توضيح الفرق بين التعليم الترفيهي والتلعيب والألعاب التعليمية والألعاب الجادة.</p></div>
+          <div class="box"><h4>تحليل عناصر اللعب</h4><p>تصنيف العناصر الذاتية والاجتماعية وفهم أثر النقاط والشارات والتحديات والسرد.</p></div>
+          <div class="box"><h4>تصميم تجربة تعلم</h4><p>تطبيق نموذج P.L.O.T وتحديد الجمهور والأهداف والمهام والدعم ودور المعلم.</p></div>
+          <div class="box"><h4>اختيار الأدوات والتقويم</h4><p>اختيار المنصات الملائمة وقياس أثر التلعيب مع مراعاة التحديات والشمولية.</p></div>
+        </div>
+      </section>
+
+      <section id="concepts" class="section">
+        <h2>المفاهيم الأساسية</h2>
+        <div class="grid-2">
+          <div class="box"><h4>التعليم الترفيهي Edutainment</h4><p>توظيف عناصر الترفيه واللعب لجذب المتعلمين وتحفيزهم داخل أنشطة ذات غرض تعليمي.</p></div>
+          <div class="box"><h4>التلعيب Gamification</h4><p>استخدام عناصر وآليات اللعب في سياق غير لعبي، مثل درس أو تدريب أو نشاط تعليمي.</p></div>
+          <div class="box"><h4>التعلم القائم على الألعاب</h4><p>استخدام لعبة بوصفها وسيطًا أو بيئة يكتسب المتعلم من خلالها المعرفة والمهارات.</p></div>
+          <div class="box"><h4>الألعاب الجادة Serious Games</h4><p>ألعاب كاملة تُصمم لتحقيق غرض جاد كالتعلم أو التدريب إلى جانب التجربة اللعبية.</p></div>
+          <div class="box"><h4>آليات اللعب</h4><p>العناصر التي تشكل تجربة اللعب، مثل النقاط والتحديات والمستويات والشارات والسرد.</p></div>
+          <div class="box"><h4>التغذية الراجعة</h4><p>معلومات تقدم للمتعلم عن أدائه وتساعده على فهم الخطأ وتصحيحه ومواصلة التقدم.</p></div>
+        </div>
+        <div class="callout"><b>تنبيه:</b> التلعيب لا يعني بالضرورة إنشاء لعبة كاملة؛ فقد يكفي إدراج بعض عناصر اللعب في نشاط تعليمي قائم.</div>
+      </section>
+
+      <section id="map" class="section">
+        <h2>خريطة مفاهيم الوحدة</h2>
+        <div class="map-container">
+          <div class="map-node map-root">التعليم الترفيهي والتلعيب</div>
+          <div class="map-arrow">↓</div>
+          <div class="map-row">
+            <div class="map-node"><b>المفاهيم</b><br>التلعيب<br>التعلم بالألعاب<br>الألعاب الجادة</div>
+            <div class="map-node"><b>عناصر اللعب</b><br>نقاط وشارات<br>مستويات وتحديات<br>تعاون ومنافسة</div>
+            <div class="map-node"><b>التصميم</b><br>الجمهور والسياق<br>الأهداف الذكية<br>القصة والمهام</div>
+          </div>
+          <div class="map-row">
+            <div class="map-node"><b>التنفيذ</b><br>مهام صغيرة<br>سيناريو وتفاعل<br>دعم وتلميحات</div>
+            <div class="map-node"><b>الأدوات</b><br>Quizlet وProdigy<br>LearningRO<br>ProProfs</div>
+            <div class="map-node"><b>التقويم</b><br>التعلم والمشاركة<br>التغذية الراجعة<br>التحسين المستمر</div>
+          </div>
+          <div class="map-arrow">↓</div>
+          <div class="map-node map-root">خبرة تعلم ممتعة وهادفة وشاملة</div>
+        </div>
+      </section>
+
+      <section id="mechanics" class="section">
+        <h2>عناصر وآليات اللعب</h2>
+        <div class="grid-2">
+          <div class="box"><h4>العناصر الذاتية</h4><p>النقاط، الشارات، المستويات، التحديات، المهام. تظهر تقدم الفرد وإنجازه وتوفر أهدافًا قصيرة المدى.</p></div>
+          <div class="box"><h4>العناصر الاجتماعية</h4><p>لوحات النتائج، التعاون، التنافس، الفرق. تعزز التفاعل بين المتعلمين وتتيح التعلم من الآخرين.</p></div>
+          <div class="box"><h4>السرد القصصي</h4><p>يضع المتعلم داخل سياق أو مهمة ذات معنى، ويمنح الأنشطة تسلسلًا وهدفًا واضحًا.</p></div>
+          <div class="box"><h4>التغذية الراجعة والتدرج</h4><p>تساعد الاستجابة الفورية والتدرج في الصعوبة على التعلم من المحاولة والخطأ دون إحباط.</p></div>
         </div>
       </section>
 
       <section id="plot" class="section">
-        <h2>نموذج P.L.O.T</h2>
-        <ul>
-          <li><strong>P - Preparation:</strong> التحضير وتحديد الجمهور والسياق.</li>
-          <li><strong>L - Ludic Design:</strong> التصميم اللعبي واختيار آليات اللعب.</li>
-          <li><strong>O - Objectives & Strategies:</strong> الأهداف الذكية والاستراتيجيات.</li>
-          <li><strong>T - Task Implementation:</strong> تنفيذ المهام وتقسيمها لخطوات صغيرة.</li>
-        </ul>
+        <h2>نموذج P.L.O.T لتصميم الألعاب التعليمية</h2>
+        <div class="steps">
+          <div class="step"><div class="step-num">P</div><div><b>Preparation | التحضير:</b> تحديد الجمهور المستهدف وخصائصه ومعرفته السابقة واهتماماته، وفهم السياق وبيئة التعلم والموارد والأجهزة والوقت. يمكن استخدام الاستبيانات والمقابلات ومجموعات النقاش وملاحظة السلوك.</div></div>
+          <div class="step"><div class="step-num">L</div><div><b>Ludic Design | التصميم اللعبي:</b> اختيار نوع اللعبة وبنيتها (مغامرة أو ألغاز أو محاكاة)، وبناء آليات اللعب والسرد والمهام والساحة والشخصيات. يجب أن تكون التجربة محفزة وغير محبطة ومرتبطة بأهداف التعلم.</div></div>
+          <div class="step"><div class="step-num">O</div><div><b>Objectives & Strategies | الأهداف والاستراتيجيات:</b> صياغة أهداف SMART. اختيار استراتيجيات التواصل والتعلم والتغذية الراجعة والدعم والتعاون، مع مراعاة اللغة والثقافة والشمولية.</div></div>
+          <div class="step"><div class="step-num">T</div><div><b>Task Implementation | تنفيذ المهام:</b> تقسيم الأهداف إلى مهام صغيرة واضحة ومحفزة، وإعداد السيناريو وتسلسل الأحداث والحوارات والتفاعلات ومسار التقدم، وتحديد التلميحات والدعم ودور المعلم.</div></div>
+        </div>
         <div class="callout">النموذج تكراري: تُختبر اللعبة وتُجمع الملاحظات ثم تُعدّل وتُحسّن طوال دورة التطوير.</div>
       </section>
 
+      <section id="escape" class="section">
+        <h2>ألعاب الهروب التعليمية</h2>
+        <div class="grid-2">
+          <div class="box"><h4>الفكرة</h4><p>يبحث المتعلمون عن أدلة ويحلّون ألغازًا متتابعة للوصول إلى مفتاح أو رمز يفتح المخرج أو ينهي المهمة.</p></div>
+          <div class="box"><h4>العمل الجماعي</h4><p>يتعاون أعضاء الفريق، ويضيف كل فرد ما لديه من معرفة أو مهارة لحل التحديات.</p></div>
+          <div class="box"><h4>القيمة التعليمية</h4><p>مراجعة المفاهيم وتطبيق المعرفة والتفكير النقدي وحل المشكلات في سياق قصصي مشوق.</p></div>
+          <div class="box"><h4>عوامل النجاح</h4><p>ألغاز مرتبطة بالأهداف، صعوبة متدرجة، وقت مناسب، تعليمات واضحة، وتلميحات عند الحاجة.</p></div>
+        </div>
+      </section>
+
       <section id="tools" class="section">
-        <h2>أدوات التلعيب</h2>
+        <h2>الأدوات والمنصات الواردة في الملف</h2>
         <div class="table-wrap">
           <table>
-            <tr><th>الأداة</th><th>الاستخدام</th></tr>
-            <tr><td>Quizlet</td><td>بطاقات تعليمية وألعاب ذاكرة.</td></tr>
-            <tr><td>Prodigy</td><td>لعبة رياضيات تكيفية.</td></tr>
-            <tr><td>Kahoot!</td><td>مسابقات صفية تفاعلية.</td></tr>
-            <tr><td>Wordwall</td><td>أنشطة وألعاب تعليمية قابلة للتخصيص.</td></tr>
-            <tr><td>Genially</td><td>ألعاب هروب رقمية وعروض تفاعلية.</td></tr>
+            <tr><th>الأداة</th><th>الاستخدام التعليمي</th><th>الرابط</th></tr>
+            <tr><td>Quizlet</td><td>بطاقات تعليمية وألعاب ذاكرة واختبارات، مع بعض الوظائف التكيفية لدعم الاحتفاظ بالمعلومات.</td><td><a href="https://quizlet.com" target="_blank">quizlet.com</a></td></tr>
+            <tr><td>Prodigy</td><td>لعبة تعليمية، خاصة في الرياضيات، تكيّف مستوى التحديات وفق تقدم الطالب.</td><td><a href="https://www.prodigygame.com" target="_blank">prodigygame.com</a></td></tr>
+            <tr><td>ProProfs Training Maker</td><td>نظام لإعداد الدروس والاختبارات القصيرة مع عناصر لعب مثل الشارات والنقاط.</td><td><a href="https://www.proprofs.com/training-maker" target="_blank">proprofs.com</a></td></tr>
+            <tr><td>LearningRO</td><td>دروس تفاعلية واختبارات وبطاقات تعليمية مع مساعد ذكاء اصطناعي باسم Rotutor.</td><td><a href="https://www.learningro.com" target="_blank">learningro.com</a></td></tr>
+            <tr><td>Kahoot!</td><td>اختبارات ومسابقات صفية تفاعلية قائمة على الأسئلة والتحديات الفورية.</td><td><a href="https://kahoot.com" target="_blank">kahoot.com</a></td></tr>
+            <tr><td>Wordwall</td><td>أنشطة وألعاب تعليمية قابلة للتخصيص مثل المطابقة والعجلة والاختبارات.</td><td><a href="https://wordwall.net" target="_blank">wordwall.net</a></td></tr>
+            <tr><td>Genially</td><td>إنشاء محتوى تفاعلي وعروض وألعاب هروب رقمية.</td><td><a href="https://genially.com" target="_blank">genially.com</a></td></tr>
           </table>
         </div>
       </section>
 
+      <section id="benefits" class="section">
+        <h2>المزايا والتحديات</h2>
+        <div class="grid-2">
+          <div class="box"><h4>مزايا محتملة</h4><p>رفع الدافعية والانخراط، دعم التعلم بالتجربة والخطأ، توفير تغذية راجعة فورية، تشجيع التعاون، وإتاحة فرص للمحاولة والتقدم.</p></div>
+          <div class="box"><h4>تحديات ومخاطر</h4><p>التركيز على المكافآت بدل التعلم، المنافسة المفرطة، الإحباط عند سوء ضبط الصعوبة، الفروق في الوصول الرقمي، والحاجة إلى وقت لتصميم الأنشطة.</p></div>
+          <div class="box"><h4>التصميم الشامل</h4><p>مراعاة العمر والثقافة واللغة وإمكانية الوصول والاختلافات الفردية، وتوفير بدائل للأنشطة التي قد لا تناسب جميع المتعلمين.</p></div>
+          <div class="box"><h4>التقويم والتحسين</h4><p>قياس تحقق الأهداف وجودة الأداء والفهم والمشاركة، لا الاكتفاء بعدد النقاط أو مدة اللعب، ثم تعديل التصميم بناء على النتائج.</p></div>
+        </div>
+        <div class="callout"><b>مبدأ تربوي:</b> يجب أن تخدم آليات اللعب أهداف التعلم؛ فإذا أصبحت النقاط أو المنافسة هي الغاية، فقد تضعف القيمة التعليمية للنشاط.</div>
+      </section>
+
       <section id="quiz" class="section">
         <h2>اختبار الوحدة الثالثة</h2>
-        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
         <div id="quiz-app"></div>
       </section>
     </main>
