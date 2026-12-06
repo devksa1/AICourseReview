@@ -9,7 +9,6 @@
     :root{--navy:#07182a;--blue:#155e9e;--teal:#0b8b8b;--gold:#c98f2b;--ink:#14263a;--muted:#64748b;--bg:#f5f8fc;--line:#dde6ef;--card:#fff;--success:#14805e;--danger:#c0453e}
     *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
     a{text-decoration:none;color:inherit}
-    /* Header & Hero */
     .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
     .header-inner{max-width:1180px;margin:0 auto;padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;color:var(--navy)}
@@ -20,13 +19,11 @@
     .hero{background:linear-gradient(135deg,var(--navy),#0f4d5c);color:#fff;padding:60px 24px;text-align:center}
     .hero h1{font-size:2.2rem;margin:0 0 10px}
     .hero p{color:#d7e6f5;max-width:700px;margin:0 auto}
-    /* Layout */
     .container{max-width:1180px;margin:40px auto;padding:0 24px;display:grid;grid-template-columns:250px 1fr;gap:30px}
     .sidebar{position:sticky;top:100px;align-self:start;background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
     .sidebar h3{margin:0 0 15px;font-size:1rem;color:var(--navy);border-bottom:2px solid var(--line);padding-bottom:10px}
     .sidebar a{display:block;padding:8px 10px;border-radius:8px;color:var(--muted);font-size:0.9rem;margin-bottom:4px;transition:.2s}
     .sidebar a:hover{background:var(--bg);color:var(--blue)}
-    /* Content */
     .content{background:var(--card);border-radius:20px;padding:30px;border:1px solid var(--line);box-shadow:0 4px 15px rgba(0,0,0,.03)}
     .section{margin-bottom:40px;scroll-margin-top:90px}
     .section h2{color:var(--navy);font-size:1.5rem;margin:0 0 15px;padding-bottom:8px;border-bottom:1px solid var(--line)}
@@ -34,13 +31,26 @@
     .section p,.section li{color:var(--ink);font-size:0.95rem}
     .callout{background:#fffaf0;border-right:4px solid var(--gold);padding:15px;border-radius:8px;margin:15px 0;color:#7a5b1c}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px}
     .box{background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .box h4{margin:0 0 5px;color:var(--navy);font-size:0.95rem}
+    .box p{margin:0;font-size:0.85rem;color:var(--muted)}
+    /* Concept Map */
+    .map-container{background:var(--bg);padding:20px;border-radius:16px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .map-node{background:var(--card);border:1px solid var(--line);padding:10px 15px;border-radius:10px;text-align:center;font-size:0.85rem;width:100%;max-width:500px}
+    .map-root{background:var(--navy);color:#fff;font-weight:bold;border:none}
+    .map-arrow{color:var(--teal);font-size:1.2rem}
+    .map-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%}
+    /* Steps */
+    .steps{display:grid;gap:10px}
+    .step{display:flex;gap:15px;align-items:flex-start;background:var(--bg);padding:15px;border-radius:12px;border:1px solid var(--line)}
+    .step-num{background:var(--teal);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;font-size:0.9rem}
     /* Tables */
     .table-wrap{overflow-x:auto;margin:15px 0}
     table{width:100%;border-collapse:collapse;font-size:0.9rem}
-    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right}
+    th,td{padding:10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
     th{background:var(--bg);color:var(--navy)}
-    /* Quiz Styles */
+    /* Quiz */
     .quiz-header{display:flex;justify-content:space-between;margin-bottom:15px;font-size:0.9rem;color:var(--muted)}
     .progress-bar{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:20px}
     .progress-fill{height:100%;background:var(--teal);width:0%;transition:.3s}
@@ -60,8 +70,7 @@
     .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
     .result-box{display:none;text-align:center;padding:20px;background:var(--bg);border-radius:12px;margin-top:20px}
     .result-score{font-size:2rem;font-weight:700;color:var(--blue)}
-    /* Responsive */
-    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2{grid-template-columns:1fr}}
+    @media(max-width:900px){.container{grid-template-columns:1fr}.sidebar{position:static}.nav{display:none}.grid-2,.grid-3,.map-row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -82,73 +91,158 @@
   </header>
 
   <section class="hero">
-    <h1>الوحدة الأولى: البحث الأكاديمي</h1>
-    <p>الذكاء الاصطناعي في البحث العلمي من الفكرة إلى النشر.</p>
+    <h1>الوحدة الأولى: الذكاء الاصطناعي في البحث الأكاديمي</h1>
+    <p>تعرّف كيف يدعم الذكاء الاصطناعي مراحل البحث من اختيار الموضوع وتوليد الفرضيات إلى استكشاف الأدبيات والقراءة النقدية والكتابة والتحقق، مع بناء ممارسة بحثية واعية وأخلاقية.</p>
   </section>
 
   <div class="container">
     <aside class="sidebar">
       <h3>محتويات الوحدة</h3>
-      <a href="#obj">أهداف التعلم</a>
-      <a href="#concepts">المفاهيم الأساسية</a>
-      <a href="#stages">مراحل البحث</a>
-      <a href="#tools">الأدوات</a>
-      <a href="#ethics">الأخلاقيات</a>
-      <a href="#quiz" style="color:var(--teal);font-weight:bold">الاختبار</a>
+      <a href="#obj">01 · أهداف التعلم</a>
+      <a href="#concepts">02 · المفاهيم الأساسية</a>
+      <a href="#map">03 · خريطة المفاهيم</a>
+      <a href="#stages">04 · مراحل البحث</a>
+      <a href="#tools">05 · الأدوات والمنصات</a>
+      <a href="#writing">06 · الكتابة الأكاديمية</a>
+      <a href="#ethics">07 · الأخلاقيات والقيود</a>
+      <a href="#cases">08 · حالات تطبيقية</a>
+      <a href="#quiz" style="color:var(--teal);font-weight:bold">09 · الاختبار</a>
     </aside>
 
     <main class="content">
       <section id="obj" class="section">
         <h2>أهداف التعلم</h2>
+        <p>بنهاية هذه الوحدة يُتوقع أن يكون المتعلم قادرًا على:</p>
         <div class="grid-2">
-          <div class="box"><h3>فهم التحول البحثي</h3><p>شرح كيف يعيد الذكاء الاصطناعي تشكيل مراحل البحث الأكاديمي.</p></div>
-          <div class="box"><h3>اختيار الأدوات</h3><p>التعرف إلى أدوات البحث الدلالي والقراءة والتحليل والكتابة.</p></div>
+          <div class="box"><h4>فهم التحول البحثي</h4><p>شرح كيف يعيد الذكاء الاصطناعي تشكيل مراحل البحث الأكاديمي من الفكرة إلى نشر النتائج.</p></div>
+          <div class="box"><h4>اختيار الأدوات</h4><p>التعرف إلى أدوات البحث الوثائقي والبحث الدلالي والقراءة والتحليل والكتابة.</p></div>
+          <div class="box"><h4>المقارنة النقدية</h4><p>مقارنة الأدوات التقليدية والمنصات المدعومة بالذكاء الاصطناعي وتقييم ملاءمتها للمهمة.</p></div>
+          <div class="box"><h4>الممارسة المسؤولة</h4><p>تحديد مخاطر التحيز والهلوسة والخصوصية والانتحال والملكية الفكرية، واعتماد التحقق البشري.</p></div>
+        </div>
+      </section>
+
+      <section id="concepts" class="section">
+        <h2>المفاهيم الأساسية</h2>
+        <div class="grid-2">
+          <div class="box"><h4>البحث الدلالي</h4><p>استرجاع الدراسات بحسب معنى السؤال وعلاقته بالمحتوى، لا بمجرد تطابق الكلمات المفتاحية.</p></div>
+          <div class="box"><h4>مراجعة الأدبيات</h4><p>استكشاف الدراسات السابقة وفرزها وتلخيصها ومقارنة نتائجها وتحديد الاتجاهات والفجوات.</p></div>
+          <div class="box"><h4>تحليل الاستشهادات</h4><p>دراسة كيفية استشهاد الأبحاث بعضها ببعض، وما إذا كان الاستشهاد يدعم العمل أو يناقشه أو يذكره فقط.</p></div>
+          <div class="box"><h4>الهلوسة</h4><p>إنتاج معلومات تبدو مقنعة لكنها غير صحيحة، مثل اختلاق مرجع أو بيانات أو تفاصيل غير موجودة.</p></div>
+          <div class="box"><h4>التحيز الخوارزمي</h4><p>ميل النتائج بسبب بيانات تدريب أو تصميم أو تمثيل غير متوازن، بما قد يستبعد لغات أو مجتمعات أو وجهات نظر.</p></div>
+          <div class="box"><h4>التحقق البشري</h4><p>مراجعة الباحث للمصادر والاقتباسات والبيانات والتفسيرات قبل اعتماد أي مخرج آلي.</p></div>
+        </div>
+      </section>
+
+      <section id="map" class="section">
+        <h2>خريطة مفاهيم الوحدة</h2>
+        <div class="map-container">
+          <div class="map-node map-root">الذكاء الاصطناعي في البحث الأكاديمي</div>
+          <div class="map-arrow">↓</div>
+          <div class="map-row">
+            <div class="map-node"><b>تخطيط البحث</b><br>اختيار الموضوع<br>توليد الأفكار</div>
+            <div class="map-node"><b>استكشاف المعرفة</b><br>قواعد البيانات<br>اختيار المقالات</div>
+            <div class="map-node"><b>معالجة المعرفة</b><br>القراءة النقدية<br>التحليل والتلخيص</div>
+          </div>
+          <div class="map-arrow">↓</div>
+          <div class="map-row">
+            <div class="map-node"><b>الإنتاج العلمي</b><br>الكتابة والهيكلة<br>العروض والتواصل</div>
+            <div class="map-node"><b>التوثيق والتحقق</b><br>إدارة المراجع<br>فحص الاقتباسات</div>
+            <div class="map-node"><b>الممارسة المسؤولة</b><br>الشفافية والخصوصية<br>العدالة والمساءلة</div>
+          </div>
+          <div class="map-arrow">↓</div>
+          <div class="map-node map-root">باحث يستخدم الأدوات بوعي ونقد، ويتحمل مسؤولية النتائج</div>
         </div>
       </section>
 
       <section id="stages" class="section">
-        <h2>مراحل البحث الأكاديمي</h2>
-        <ul>
-          <li><strong>اختيار الموضوع:</strong> استكشاف الثغرات (Semantic Scholar).</li>
-          <li><strong>توليد الفرضيات:</strong> استكشاف الروابط (Elicit).</li>
-          <li><strong>الاطلاع على الأدبيات:</strong> البحث في قواعد البيانات (CORE, PubMed).</li>
-          <li><strong>اختيار المقالات:</strong> فرز الدراسات (Connected Papers).</li>
-          <li><strong>القراءة النقدية:</strong> تبسيط المفاهيم (SciSpace).</li>
-          <li><strong>الكتابة والهيكلة:</strong> تنظيم الحجج (Jenni AI).</li>
-          <li><strong>التحقق:</strong> إدارة المراجع وتجنب الانتحال (Zotero, Turnitin).</li>
-        </ul>
-        <div class="callout">تذكّر: الأداة تساعد على التسريع، لكنها لا تضمن صحة النتائج. تحقق دائماً من المصادر الأصلية.</div>
+        <h2>مراحل مسار البحث الأكاديمي</h2>
+        <p>يعرض الملف سبع مراحل يساند فيها الذكاء الاصطناعي الباحث، دون أن يحل محل حكمه العلمي.</p>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><div><b>اختيار موضوع البحث:</b> استكشاف الاتجاهات الناشئة وتحليل الثغرات في الأدبيات وصقل السؤال البحثي. (Semantic Scholar, Research Rabbit)</div></div>
+          <div class="step"><div class="step-num">2</div><div><b>توليد الأفكار والفرضيات:</b> استكشاف الروابط بين المعارف وصياغة أسئلة وفرضيات أولية قابلة للفحص. (Elicit)</div></div>
+          <div class="step"><div class="step-num">3</div><div><b>الاطلاع على قواعد البيانات:</b> الوصول إلى المنشورات العلمية ذات الصلة باستخدام البحث والتوصيات الدلالية. (Semantic Scholar, PubMed Central, CORE)</div></div>
+          <div class="step"><div class="step-num">4</div><div><b>اختيار المقالات العلمية:</b> فرز الدراسات وتصنيفها واكتشاف الأعمال المرتبطة عبر الاستشهادات. (Inciteful, Connected Papers, Zotero)</div></div>
+          <div class="step"><div class="step-num">5</div><div><b>القراءة والتحليل النقدي:</b> تبسيط المفاهيم المعقدة وتلخيص الحجج وفحص متانة الدراسات. (SciSpace, Explainpaper, Scholarcy)</div></div>
+          <div class="step"><div class="step-num">6</div><div><b>الكتابة والهيكلة:</b> تنظيم الحجج وتحسين اتساق النص والالتزام بالمعايير التحريرية. (Jenni AI, QuillBot)</div></div>
+          <div class="step"><div class="step-num">7</div><div><b>التحقق والاقتباسات:</b> إدارة المراجع والتحقق من دقة الاقتباسات وتجنب الانتحال. (Zotero, Turnitin)</div></div>
+        </div>
+        <div class="callout">تذكّر: الأداة تساعد على تسريع الوصول والتنظيم والتحليل، لكنها لا تضمن اكتمال البحث أو صحة النتائج. قارن المصادر الأصلية ولا تعتمد على الملخص وحده.</div>
       </section>
 
       <section id="tools" class="section">
-        <h2>أدوات البحث العلمي</h2>
+        <h2>الأدوات والمنصات الواردة في المقرر</h2>
         <div class="table-wrap">
           <table>
-            <tr><th>الأداة</th><th>الاستخدام</th></tr>
-            <tr><td>Semantic Scholar</td><td>بحث علمي دلالي وتوصية بالمقالات.</td></tr>
-            <tr><td>Research Rabbit</td><td>استكشاف الروابط بين الأوراق بصريًا.</td></tr>
-            <tr><td>Zotero</td><td>إدارة المراجع والاقتباسات.</td></tr>
-            <tr><td>SciSpace</td><td>شرح الفقرات المعقدة داخل المقالات.</td></tr>
-            <tr><td>ChatGPT / Jenni AI</td><td>المساعدة في الكتابة والهيكلة.</td></tr>
+            <tr><th>الأداة</th><th>الاستخدام الرئيس في المقرر</th><th>الرابط</th></tr>
+            <tr><td>Semantic Scholar</td><td>بحث علمي دلالي وتوصية بالمقالات واستخراج معلومات أساسية وتحليل الاستشهادات.</td><td><a href="https://www.semanticscholar.org" target="_blank">semanticscholar.org</a></td></tr>
+            <tr><td>Research Rabbit</td><td>استكشاف مجموعات الأوراق العلمية وعرض الروابط بينها بصريًا.</td><td><a href="https://www.researchrabbit.ai" target="_blank">researchrabbit.ai</a></td></tr>
+            <tr><td>Connected Papers</td><td>رسم خريطة بصرية للمقالات المتشابهة والمرتبطة بورقة بحثية.</td><td><a href="https://www.connectedpapers.com" target="_blank">connectedpapers.com</a></td></tr>
+            <tr><td>Inciteful</td><td>اكتشاف المقالات المشابهة من خلال تحليل الاقتباسات.</td><td><a href="https://inciteful.xyz" target="_blank">inciteful.xyz</a></td></tr>
+            <tr><td>Elicit</td><td>العثور على الأدبيات ذات الصلة دلاليًا، وتلخيص المعلومات.</td><td><a href="https://elicit.com" target="_blank">elicit.com</a></td></tr>
+            <tr><td>Consensus</td><td>محرك يجيب عن الأسئلة البحثية بالاستناد إلى نتائج الدراسات المنشورة.</td><td><a href="https://consensus.app" target="_blank">consensus.app</a></td></tr>
+            <tr><td>SciSpace</td><td>شرح المصطلحات والفقرات المعقدة، والتفاعل مع المقالات.</td><td><a href="https://scispace.com" target="_blank">scispace.com</a></td></tr>
+            <tr><td>Scite</td><td>تحليل سياق الاستشهادات وتحديد ما إذا كانت الدراسات تدعم أو تناقش أعمالًا أخرى.</td><td><a href="https://scite.ai" target="_blank">scite.ai</a></td></tr>
+            <tr><td>NotebookLM</td><td>مساعد لفهم وتحليل الوثائق والملاحظات والمصادر.</td><td><a href="https://notebooklm.google" target="_blank">notebooklm.google</a></td></tr>
+            <tr><td>Voyant Tools</td><td>تصور إحصائي للنصوص؛ تكرار الكلمات والحقول المعجمية والتوافقات.</td><td><a href="https://voyant-tools.org" target="_blank">voyant-tools.org</a></td></tr>
+            <tr><td>Zotero</td><td>إدارة المراجع وتنظيم المكتبة وإنشاء الاقتباسات.</td><td><a href="https://www.zotero.org" target="_blank">zotero.org</a></td></tr>
+            <tr><td>Jenni AI</td><td>مساعد للكتابة الأكاديمية واقتراحات سياقية للمسودات.</td><td><a href="https://jenni.ai" target="_blank">jenni.ai</a></td></tr>
+            <tr><td>QuillBot</td><td>إعادة الصياغة والتحسين الأسلوبي.</td><td><a href="https://quillbot.com" target="_blank">quillbot.com</a></td></tr>
+            <tr><td>ChatGPT</td><td>اقتراح أفكار ومسودات أولية، وإعادة صياغة الجمل وهيكلة المقالات.</td><td><a href="https://chatgpt.com" target="_blank">chatgpt.com</a></td></tr>
+            <tr><td>DeepL</td><td>الترجمة الآلية لدعم التواصل والنشر عبر الحواجز اللغوية.</td><td><a href="https://www.deepl.com" target="_blank">deepl.com</a></td></tr>
+            <tr><td>Turnitin</td><td>فحص التشابه/الانتحال ضمن الخدمات المؤسسية.</td><td><a href="https://www.turnitin.com" target="_blank">turnitin.com</a></td></tr>
           </table>
         </div>
       </section>
 
+      <section id="writing" class="section">
+        <h2>الذكاء الاصطناعي في الكتابة الأكاديمية</h2>
+        <div class="grid-2">
+          <div class="box"><h4>التخطيط والهيكلة</h4><p>إنشاء مخطط منطقي للأقسام والعناوين وتسلسل الحجج.</p></div>
+          <div class="box"><h4>التوليد وإعادة الصياغة</h4><p>اقتراح مسودات أولية أو تبسيط جمل معقدة، ثم مراجعتها علميًا ولغويًا.</p></div>
+          <div class="box"><h4>التلخيص</h4><p>تكثيف التقارير والمقالات واستخراج الأفكار والحجج الرئيسة، مع الرجوع إلى الأصل.</p></div>
+          <div class="box"><h4>العروض والتواصل</h4><p>المساعدة في إعداد الشرائح والمرئيات واقتراح نقاط الحديث.</p></div>
+        </div>
+        <h3 style="margin-top:20px;color:var(--navy)">أفضل الممارسات</h3>
+        <ul>
+          <li>تعامل مع الذكاء الاصطناعي بوصفه أداة مساعدة لا بديلًا عن التفكير والخبرة.</li>
+          <li>تحقق من جميع الحقائق والمراجع والاقتباسات يدويًا.</li>
+          <li>لا تدخل بيانات سرية أو شخصية في خدمات غير معتمدة.</li>
+          <li>أفصح عن استخدام الأداة وفق سياسة الجامعة أو المجلة.</li>
+          <li>احتفظ بمسؤوليتك عن الأصالة والدقة والاستنتاجات النهائية.</li>
+        </ul>
+      </section>
+
       <section id="ethics" class="section">
         <h2>الأخلاقيات والقيود</h2>
-        <p>الشفافية، التحيز، الخصوصية، والملكية الفكرية. لا تعتمد مرجعاً لمجرد أن الأداة قدمته، بل افتح المصدر الأصلي وتحقق.</p>
+        <div class="grid-2">
+          <div class="box"><h4>الشفافية وقابلية التكرار</h4><p>توضيح الأدوات والأساليب والبيانات المستخدمة وحدودها بما يسمح بفهم النتائج وإعادة الدراسة.</p></div>
+          <div class="box"><h4>التحيز والعدالة</h4><p>فحص تمثيل البيانات وتنوعها، وتدقيق النتائج للكشف عن التحيزات التي قد تستبعد فئات أو لغات.</p></div>
+          <div class="box"><h4>الخصوصية وأمن البيانات</h4><p>حماية البيانات الحساسة، وإخفاء الهوية، والحصول على الموافقات اللازمة.</p></div>
+          <div class="box"><h4>الملكية الفكرية والانتحال</h4><p>توضيح الإسناد، واحترام حقوق النشر، وعدم تقديم مخرجات الأداة على أنها مساهمة بشرية أصلية.</p></div>
+          <div class="box"><h4>المهارات والتفكير النقدي</h4><p>الموازنة بين الأتمتة والحفاظ على التفكير النقدي والإبداع والاستقلال الفكري.</p></div>
+          <div class="box"><h4>المسؤولية والمساءلة</h4><p>تبقى المسؤولية عن القرارات والنتائج على الأطراف البشرية المشاركة، لا على النظام وحده.</p></div>
+        </div>
+        <div class="callout"><b>قاعدة أساسية:</b> لا تعتمد مرجعًا أو اقتباسًا أو نتيجة إحصائية لمجرد أن الأداة قدمتها. افتح المصدر الأصلي وتحقق من وجوده وصحة بياناته وسياقه.</div>
+      </section>
+
+      <section id="cases" class="section">
+        <h2>حالات تطبيقية للتفكير النقدي</h2>
+        <div class="grid-2">
+          <div class="box"><h4>مراجع مختلقة</h4><p>أنشأت أداة قائمة مراجع بصيغة APA، لكن بعض المراجع غير موجودة. الإجراء: البحث عن كل مرجع في قاعدة موثوقة وفحص بياناته قبل إدراجه.</p></div>
+          <div class="box"><h4>بيانات مقابلات حساسة</h4><p>يرفع باحث مقابلات مرضى إلى خدمة سحابية. الإجراء: مراجعة الموافقة والخصوصية ومكان التخزين وسياسة الاحتفاظ.</p></div>
+          <div class="box"><h4>تحيز في مراجعة الأدبيات</h4><p>تعرض أداة دراسات إنجليزية من مجلات مرتفعة التأثير أكثر من غيرها. الإجراء: تنويع قواعد البيانات واللغات ومعايير البحث.</p></div>
+          <div class="box"><h4>كتابة مقال بالذكاء الاصطناعي</h4><p>اقتُرح توليد المقدمة والمناقشة آليًا. الإجراء: مراجعة سياسة المجلة، والإفصاح عن الاستخدام، والتحقق من الدقة.</p></div>
+        </div>
       </section>
 
       <section id="quiz" class="section">
         <h2>اختبار الوحدة الأولى</h2>
-        <p>أجب عن الأسئلة التالية لقياس فهمك.</p>
         <div id="quiz-app"></div>
       </section>
     </main>
   </div>
 
   <script>
-    // بيانات الاختبار
     const quizData = [
       ["ما الفكرة الأساسية من دمج الذكاء الاصطناعي في مسار البحث الأكاديمي؟",["إلغاء دور الباحث","دعم مراحل البحث ورفع الكفاءة مع بقاء الحكم العلمي للباحث","استبدال جميع قواعد البيانات","ضمان صحة كل النتائج"],1],
       ["أي مرحلة تركز على اكتشاف الاتجاهات الناشئة والثغرات البحثية؟",["اختيار موضوع البحث","تنسيق المراجع","إعداد العرض","النشر النهائي"],0],
@@ -203,31 +297,20 @@
       ["أي عبارة تلخص الموقف المسؤول من الذكاء الاصطناعي في البحث؟",["استخدام غير محدود دون إفصاح","دمج واعٍ وشفاف مع تحقق بشري ونقد مستمر","الامتناع عن كل الأدوات","تفويض المسؤولية للنظام"],1]
     ];
 
-    // محرك الاختبار
     document.addEventListener("DOMContentLoaded", () => {
       const app = document.getElementById("quiz-app");
       const letters = ['أ','ب','ج','د'];
       let html = `<div class="quiz-header"><span>إجمالي الأسئلة: ${quizData.length}</span><span id="q-progress">0 / ${quizData.length}</span></div>
                   <div class="progress-bar"><div class="progress-fill" id="p-fill"></div></div>
                   <div id="q-container">`;
-
       quizData.forEach((q, i) => {
-        html += `<div class="q-card" id="q-${i}">
-          <div class="q-title">${i+1}. ${q[0]}</div>
-          <div class="q-options">`;
+        html += `<div class="q-card" id="q-${i}"><div class="q-title">${i+1}. ${q[0]}</div><div class="q-options">`;
         q[1].forEach((opt, j) => {
           html += `<label class="q-opt"><input type="radio" name="q${i}" value="${j}" onchange="updateProg()"><span><b>${letters[j]}.</b> ${opt}</span></label>`;
         });
         html += `</div><div class="q-feedback" id="f-${i}"></div></div>`;
       });
-
-      html += `</div>
-        <div class="quiz-actions">
-          <button class="btn btn-primary" onclick="gradeQuiz()">تصحيح الاختبار</button>
-          <button class="btn btn-outline" onclick="resetQuiz()">إعادة المحاولة</button>
-        </div>
-        <div class="result-box" id="result"><h3>النتيجة</h3><div class="result-score" id="score"></div><p id="msg"></p></div>`;
-
+      html += `</div><div class="quiz-actions"><button class="btn btn-primary" onclick="gradeQuiz()">تصحيح الاختبار</button><button class="btn btn-outline" onclick="resetQuiz()">إعادة المحاولة</button></div><div class="result-box" id="result"><h3>النتيجة</h3><div class="result-score" id="score"></div><p id="msg"></p></div>`;
       app.innerHTML = html;
     });
 
@@ -244,18 +327,11 @@
         const chosen = document.querySelector(`input[name="q${i}"]:checked`);
         const card = document.getElementById(`q-${i}`);
         const fb = document.getElementById(`f-${i}`);
-        card.style.borderColor = "var(--line)";
-        fb.className = "q-feedback";
-        
+        card.style.borderColor = "var(--line)"; fb.className = "q-feedback";
         if (chosen && Number(chosen.value) === q[2]) {
-          score++;
-          card.style.borderColor = "var(--success)";
-          fb.classList.add("ok");
-          fb.innerHTML = "إجابة صحيحة ✓";
+          score++; card.style.borderColor = "var(--success)"; fb.classList.add("ok"); fb.innerHTML = "إجابة صحيحة ✓";
         } else {
-          card.style.borderColor = "var(--danger)";
-          fb.classList.add("no");
-          fb.innerHTML = `الإجابة الصحيحة: ${['أ','ب','ج','د'][q[2]]}. ${q[1][q[2]]}`;
+          card.style.borderColor = "var(--danger)"; fb.classList.add("no"); fb.innerHTML = `الإجابة الصحيحة: ${['أ','ب','ج','د'][q[2]]}. ${q[1][q[2]]}`;
         }
       });
       document.getElementById("result").style.display = "block";
@@ -268,8 +344,7 @@
       document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
       document.querySelectorAll('.q-card').forEach(c => c.style.borderColor = "var(--line)");
       document.querySelectorAll('.q-feedback').forEach(f => { f.className = "q-feedback"; f.innerHTML = ""; });
-      document.getElementById("result").style.display = "none";
-      updateProg();
+      document.getElementById("result").style.display = "none"; updateProg();
     }
   </script>
 </body>
